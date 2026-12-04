@@ -1,78 +1,46 @@
-
 # Azure Financial AI Agent
 
-An end-to-end learning project focused on building and deploying
-a financial AI agent using Azure OpenAI, LangChain, LangGraph,
-Retrieval-Augmented Generation (RAG), and modern cloud technologies.
+An end-to-end financial AI engineering project combining quantitative finance, financial risk management, large language models, retrieval-augmented generation (RAG), Model Context Protocol (MCP), and multi-agent orchestration on Microsoft Azure.
 
-The project combines quantitative finance, financial risk management,
-LLM-based reasoning, automated tool execution, and financial regulatory
-document retrieval.
-
-The implementation progressively evolves from native Python API calls
-to a cloud-based financial AI agent capable of performing quantitative
-calculations and retrieving regulatory information with source citations.
+The project progressively evolves from native OpenAI API calls to a cloud-connected financial AI system with specialist agents, independent tool services, regulatory document retrieval, and human-controlled report generation. Application deployment and a web interface are planned.
 
 ## 1. Project Objectives
 
-- Build an AI agent from scratch using the OpenAI Python SDK.
-- Integrate large language models deployed on Microsoft Azure.
-- Implement function calling and automated tool execution.
-- Develop multi-turn conversation and memory management.
-- Build custom agent workflows using LangChain and LangGraph.
-- Understand the mathematical foundations of embeddings and vector search.
-- Implement RAG pipelines from scratch and with LangChain.
+- Build AI agents from scratch using the OpenAI Python SDK.
+- Integrate language and embedding models deployed on Microsoft Azure.
+- Implement function calling, automated tool execution, and conversation memory.
+- Develop custom agent workflows using LangChain and LangGraph.
+- Implement local and cloud-based RAG pipelines.
 - Build a financial regulatory knowledge base using Azure AI Search.
-- Store and manage original PDF documents using Azure Blob Storage.
-- Integrate quantitative financial tools and regulatory retrieval.
-- Implement MCP and multi-agent architectures.
-- Deploy the application to Azure.
+- Store original regulatory documents using Azure Blob Storage.
+- Expose quantitative financial tools and regulatory retrieval through MCP.
+- Implement supervisor-based multi-agent orchestration and dynamic routing.
+- Introduce human approval before report-saving operations.
+- Develop REST APIs, containerize the application, and deploy it to Azure.
+- Build an interactive financial AI chat interface and evaluate system performance.
 
 ## 2. Technology Stack
 
-### Programming and AI Frameworks
-
-- Python
-- OpenAI Python SDK
-- LangChain
-- LangGraph
-- Pydantic
-- JSON Schema
-- NumPy
-- PyPDF
-
-### Azure Cloud Services
-
-- Microsoft Foundry
-- Azure OpenAI
-- GPT-4.1-mini
-- text-embedding-3-small
-- Azure AI Search
-- Azure Blob Storage
-
-### Information Retrieval
-
-- Retrieval-Augmented Generation (RAG)
-- Text Embeddings
-- Cosine Similarity
-- Exact Vector Search
-- Approximate Nearest Neighbor Search (ANN)
-- HNSW
-- BM25
-- Reciprocal Rank Fusion (RRF)
-- Hybrid Search
-- Metadata Filtering
-- Document Chunking
+| Category | Technologies |
+| --- | --- |
+| Programming | Python, asyncio, NumPy |
+| AI frameworks | OpenAI Python SDK, LangChain, LangGraph |
+| Models | GPT-4.1-mini, text-embedding-3-small |
+| Cloud services | Microsoft Foundry, Azure OpenAI, Azure AI Search, Azure Blob Storage |
+| Document processing | PyPDF, LangChain text splitters |
+| Information retrieval | Embeddings, Cosine Similarity, HNSW, BM25, RRF, Hybrid Search, OData filters |
+| Tool integration | MCP Python SDK 2.3.0, MCP Inspector, MCPAdapter |
+| Communication | STDIO, Streamable HTTP, JSON-RPC for legacy MCP sessions |
+| Structured data | JSON Schema, Pydantic, TypedDict |
+| Workflow orchestration | Supervisor routing, specialist agents, checkpoints, human-in-the-loop |
 
 ### Planned Technologies
 
-- Model Context Protocol (MCP)
-- Multi-Agent Systems
-- FastAPI
-- Docker
-- Azure Container Apps
-- Automated Testing and Evaluation
-- CI/CD
+- FastAPI and REST APIs
+- Docker and Azure Container Apps
+- Chainlit web interface
+- Persistent checkpoint storage
+- Automated testing, RAG evaluation, observability and CI/CD
 
 ## 3. Learning Roadmap
 
@@ -81,280 +49,259 @@ calculations and retrieving regulatory information with source citations.
 | 1 | Azure OpenAI and Function Calling | Completed |
 | 2 | AI Agents, Memory, LangChain and LangGraph | Completed |
 | 3 | RAG, Azure AI Search and Azure Blob Storage | Completed |
-| 4 | MCP and Multi-Agent Systems | Planned |
-| 5 | API Development and Azure Deployment | Planned |
-| 6 | Financial AI Agent Integration | Planned |
-| 7 | Evaluation and Documentation | Planned |
+| 4 | MCP, Multi-Agent Systems and Human-in-the-loop | Completed |
+| 5 | FastAPI, Docker and Azure Deployment | Planned |
+| 6 | Financial AI Agent Integration and Chainlit UI | Planned |
+| 7 | Evaluation, Testing and Documentation | Planned |
+
+Completion refers to the learning modules and prototype implementation, not production readiness.
 
 ## 4. Implemented Features
 
 ### 4.1 Azure OpenAI Integration
 
 - Model deployment on Microsoft Foundry.
-- Connection through the OpenAI Python SDK.
-- GPT-4.1-mini integration.
-- text-embedding-3-small integration.
-- Prompt engineering and API configuration.
-- Token usage monitoring.
-- Native function calling.
-- Batch embedding generation.
+- OpenAI Python SDK integration and environment-based configuration.
+- Prompt engineering, native function calling and token usage monitoring.
+- Text embedding generation and batch embedding requests.
 
 ### 4.2 AI Agent Development
 
-- Automatic tool selection.
-- Multiple financial calculation tools.
-- Iterative agent execution loops.
-- Multi-turn conversation memory.
-- Conversation isolation using Thread ID.
-- Automatic JSON Schema generation.
-- Parallel tool calling.
-- Integration of financial calculation and regulatory retrieval tools.
+- Automatic tool selection and argument extraction.
+- Iterative tool execution loops and parallel tool requests.
+- Multi-turn conversation memory and thread-based conversation isolation.
+- Automatic tool schema generation.
+- Financial calculation and regulatory retrieval integration.
 
 ### 4.3 LangChain
 
-- ChatOpenAI integration.
-- Tool definition using the @tool decorator.
-- Tool binding using bind_tools().
-- Agent creation using create_agent().
-- Memory management with InMemorySaver.
-- PDF loading using PyPDFLoader.
-- Standardized Document objects.
-- RecursiveCharacterTextSplitter.
-- OpenAIEmbeddings.
-- InMemoryVectorStore.
-- Retriever interfaces.
+- ChatOpenAI integration, `@tool`, `bind_tools()` and `create_agent()`.
+- Conversation memory through `InMemorySaver`.
+- PDF loading, standardized Document objects and recursive text splitting.
+- OpenAIEmbeddings, InMemoryVectorStore and retriever interfaces.
+- Asynchronous model and agent invocation.
 
 ### 4.4 LangGraph
 
-- StateGraph and MessagesState.
-- State, Nodes and Edges.
-- Conditional routing.
-- State reducers and message aggregation.
-- ToolNode and tools_condition.
-- Cyclic agent workflows.
-- Checkpoint-based memory management.
-- Financial and regulatory tool orchestration.
+- StateGraph, MessagesState and custom TypedDict state schemas.
+- Nodes, edges, conditional routing and cyclic tool execution.
+- ToolNode, tools_condition and message aggregation.
+- Checkpoint-based memory management and recursion limits.
+- Shared state and workflow composition.
 
 ### 4.5 Retrieval-Augmented Generation (RAG)
 
-- Keyword-based document retrieval.
-- Text embedding generation.
-- Cosine similarity calculation from scratch.
-- Exact vector search.
-- Top-K document retrieval.
-- PDF text extraction and preprocessing.
-- Fixed-size text chunking with overlap.
-- Recursive text chunking.
-- Document metadata extraction.
-- Local vector indexing.
-- Native Python RAG pipeline.
-- LangChain-based RAG pipeline.
-- Context augmentation.
-- Grounded answer generation.
-- Source filename and PDF page citations.
+- Keyword retrieval and cosine similarity implemented from scratch.
+- Exact vector search and Top-K retrieval.
+- PDF text extraction, cleaning and metadata extraction.
+- Fixed-size and recursive chunking with overlap.
+- Native Python and LangChain-based local RAG pipelines.
+- Context augmentation and grounded answer generation.
+- Source filenames and PDF page citations.
 
 ### 4.6 Azure AI Search
 
-- Cloud search service configuration.
-- Azure Search SDK integration.
-- Search index and schema creation.
-- 1536-dimensional vector fields.
-- HNSW vector index configuration.
-- Batch document ingestion.
-- URL-safe Base64 document identifiers.
+- Search service connection, index creation and schema configuration.
+- 1,536-dimensional vector fields and HNSW configuration.
+- Batch document ingestion and URL-safe Base64 document identifiers.
 - Persistent cloud-based vector storage.
-- Keyword search using BM25.
-- Vector search using HNSW.
-- Hybrid search using RRF.
+- BM25 keyword search, HNSW vector search and RRF hybrid search.
 - Metadata filtering using OData expressions.
-- Comparison of different retrieval methods.
-- Separation of indexing and query pipelines.
+- Comparison of retrieval methods and separation of indexing from query execution.
 
 ### 4.7 Azure Blob Storage
 
-- Azure Storage Account configuration.
-- Private container management.
-- BlobServiceClient integration.
-- PDF document upload and download.
-- Cloud document listing.
-- Binary file handling.
-- SHA-256 file integrity verification.
+- Storage account configuration and private container management.
+- PDF upload, listing and download using BlobServiceClient.
+- Binary file handling and SHA-256 integrity verification.
 - Persistent storage of original regulatory documents.
 
 ### 4.8 Financial RAG Agent
 
-The integrated LangGraph agent combines quantitative financial
-calculation tools with a cloud-based regulatory knowledge base.
+- General financial question answering.
+- Quantitative risk calculations and European option pricing.
+- Basel and FRTB document retrieval with source citations.
+- Regulatory parameter extraction and combined retrieval/calculation tasks.
+- Portfolio information retained across conversation turns in the single-agent workflow.
 
-Its capabilities include:
+### 4.9 Model Context Protocol (MCP)
 
-- Answering general financial questions.
-- Performing quantitative risk calculations.
-- Pricing European options.
-- Retrieving Basel and FRTB regulatory information.
-- Extracting regulatory parameters from retrieved documents.
-- Combining regulatory knowledge with financial calculations.
-- Maintaining portfolio information across conversation turns.
-- Providing document-based source citations.
-- Handling multiple tool calls within an agent workflow.
+- MCP server and client development using Python SDK 2.3.0.
+- Automatic tool registration, JSON Schema generation and dynamic tool discovery.
+- Interactive testing with MCP Inspector.
+- STDIO and Streamable HTTP transport.
+- Independent local HTTP tool services.
+- Asynchronous client programming, connection lifecycle and error handling.
+- LangChain MCPAdapter integration and conversion to LangChain-compatible tools.
+- Remote invocation of existing financial calculation and Azure RAG functions.
+
+### 4.10 Multi-Agent Systems
+
+- Supervisor-based orchestration with three specialist agents.
+- Dedicated system prompts and application-level tool isolation.
+- Agent and tool registries.
+- Pydantic structured output for routing decisions.
+- LLM-based dynamic task delegation.
+- Shared state and cross-agent result transfer.
+- Sequential specialist execution and final answer synthesis.
+- Maximum specialist execution limits and execution tracing.
+
+### 4.11 Human-in-the-loop (HITL)
+
+- LangGraph `interrupt()` and `Command(resume=...)`.
+- Workflow suspension and resumption using checkpoints.
+- Explicit human approval and rejection branches.
+- Composition of the supervisor workflow with a reporting workflow.
+- UUID-based report identification and local Markdown report storage after approval.
+- Separation of read-only analysis and report-saving side effects.
 
 ## 5. Financial and Regulatory Tools
 
-The agent currently supports three quantitative finance tools
-and one regulatory knowledge retrieval tool.
+The integrated financial MCP server exposes four core tools:
+
+| Tool | Purpose |
+| --- | --- |
+| `calculate_var` | One-day parametric Value at Risk |
+| `calculate_es` | One-day parametric Expected Shortfall |
+| `calculate_option_price` | Black-Scholes European option pricing |
+| `search_regulation` | Hybrid retrieval from the historical Basel knowledge base |
 
 ### 5.1 Value at Risk (VaR)
 
-Calculate one-day parametric VaR under the assumption
-of normally distributed returns with zero mean.
-
-Formula:
+Calculate one-day parametric VaR assuming normally distributed returns with zero mean.
 
 $$
-VaR_{\alpha} = V\sigma\Phi^{-1}(\alpha)
+VaR_{\alpha}=V\sigma\Phi^{-1}(\alpha)
 $$
 
-Where:
-
-- V: Portfolio value.
-- Sigma: Daily portfolio volatility.
-- Alpha: Confidence level.
-- Phi: Standard normal cumulative distribution function.
+Where $V$ is portfolio value, $\sigma$ is daily portfolio volatility, $\alpha$ is the confidence level, and $\Phi$ is the standard normal cumulative distribution function.
 
 ### 5.2 Expected Shortfall (ES)
 
-Estimate the expected loss in the tail beyond the VaR threshold
-under a continuous normal loss distribution.
-
-Formula:
+Calculate the average loss in the tail beyond the VaR threshold under a continuous normal loss distribution.
 
 $$
-ES_{\alpha} =
-V\sigma
-\frac{\phi(\Phi^{-1}(\alpha))}{1-\alpha}
+ES_{\alpha}=V\sigma\frac{\phi(\Phi^{-1}(\alpha))}{1-\alpha}
 $$
 
-Where phi is the standard normal probability density function.
+Here $\phi$ is the standard normal probability density function. ES is a tail mean, not a minimum or maximum loss.
 
 ### 5.3 Black-Scholes Option Pricing
 
-Calculate European call and put option prices
-under the Black-Scholes framework without dividends.
-
-European call:
+Calculate European call and put option prices without dividends.
 
 $$
-C = S_0\Phi(d_1)-Ke^{-rT}\Phi(d_2)
-$$
-
-European put:
-
-$$
-P = Ke^{-rT}\Phi(-d_2)-S_0\Phi(-d_1)
-$$
-
-With:
-
-$$
-d_1 =
-\frac{\ln(S_0/K)+(r+\sigma^2/2)T}
-{\sigma\sqrt{T}}
+C=S_0\Phi(d_1)-Ke^{-rT}\Phi(d_2)
 $$
 
 $$
-d_2 = d_1-\sigma\sqrt{T}
+P=Ke^{-rT}\Phi(-d_2)-S_0\Phi(-d_1)
 $$
 
-### 5.4 Regulatory Search Tool
+$$
+d_1=\frac{\ln(S_0/K)+(r+\sigma^2/2)T}{\sigma\sqrt{T}},\qquad d_2=d_1-\sigma\sqrt{T}
+$$
 
-Retrieve relevant financial regulatory information
-from Azure AI Search using hybrid search.
+### 5.4 Regulatory Search
 
-Supported topics include:
+Retrieve financial regulatory excerpts through Azure AI Search hybrid retrieval. Topics include Basel III, FRTB, the Internal Models Approach (IMA), Expected Shortfall, liquidity horizons, backtesting, market risk capital requirements and Profit and Loss Attribution (PLA).
 
-- Basel III.
-- Fundamental Review of the Trading Book (FRTB).
-- Market risk capital requirements.
-- Expected Shortfall.
-- Internal Models Approach (IMA).
-- Liquidity horizons.
-- Backtesting requirements.
-- Profit and Loss Attribution (PLA).
-
-The tool returns relevant document excerpts together
-with source filenames, PDF page numbers and chunk metadata.
+The tool returns document excerpts with source filenames, PDF page numbers and chunk metadata. Answer generation is handled by the agent rather than by a separate LLM inside the retrieval tool.
 
 ## 6. System Architecture
 
-### 6.1 Financial AI Agent Architecture
+### 6.1 Single-Agent Architecture
 
 ```mermaid
 graph TD
     A[User Input] --> B[LangGraph Agent]
     B --> C[Azure OpenAI GPT-4.1-mini]
     C --> D{Tool Call Required?}
-
-    D -->|Financial Calculation| E[Financial Tools]
-    D -->|Regulatory Question| F[Regulatory Search Tool]
-    D -->|No Tool Required| G[Final Answer]
-
-    E --> E1[Value at Risk]
-    E --> E2[Expected Shortfall]
-    E --> E3[Black-Scholes]
-
-    E1 --> C
-    E2 --> C
-    E3 --> C
-
-    F --> H[Azure Embedding Model]
-    H --> I[Azure AI Search]
-    I --> J[Retrieved Documents and Metadata]
-    J --> C
-
-    K[InMemorySaver] <--> B
+    D -->|Yes| E[Financial or Regulatory Tools]
+    E --> C
+    D -->|No| F[Final Answer]
+    G[Conversation Memory] <--> B
 ```
 
 ### 6.2 Document Indexing Pipeline
 
 ```mermaid
 graph TD
-    A[Original Basel PDF] --> B[Document Loading]
-    B --> C[Text Cleaning]
-    C --> D[Document Chunking]
-    D --> E[Metadata Extraction]
-    E --> F[Azure OpenAI Embeddings]
-    F --> G[Azure AI Search Index]
-
-    A --> H[Azure Blob Storage]
-
-    G --> I[Text and Metadata]
-    G --> J[1536-dimensional Vectors]
-    G --> K[HNSW Index]
+    A[Original Basel PDF] --> B[PDF Loading and Cleaning]
+    B --> C[Chunking and Metadata]
+    C --> D[Azure OpenAI Embeddings]
+    D --> E[Azure AI Search Index]
+    E --> F[Text, Metadata and HNSW Vectors]
+    A --> G[Private Azure Blob Storage]
 ```
 
-Azure Blob Storage preserves the original PDF document.
-
-The current indexing pipeline reads the local PDF file.
-Automated ingestion directly from Blob Storage is planned.
+The current indexing pipeline reads local PDFs. Blob Storage preserves original files independently; automated ingestion from Blob Storage is planned.
 
 ### 6.3 Hybrid Search Pipeline
 
 ```mermaid
 graph TD
-    A[User Question] --> B[Keyword Query]
+    A[User Query] --> B[BM25 Keyword Search]
     A --> C[Query Embedding]
-
-    B --> D[BM25 Keyword Search]
-    C --> E[HNSW Vector Search]
-
-    D --> F[Reciprocal Rank Fusion]
-    E --> F
-
-    F --> G[Top-K Relevant Documents]
-    G --> H[Context Augmentation]
-    H --> I[Azure OpenAI GPT]
-    I --> J[Answer with Source Citations]
+    C --> D[HNSW Vector Search]
+    B --> E[Reciprocal Rank Fusion]
+    D --> E
+    E --> F[Top-K Documents and Metadata]
+    F --> G[Context Augmentation]
+    G --> H[LLM Answer with Source Citations]
 ```
+
+### 6.4 MCP and Multi-Agent Architecture
+
+```mermaid
+graph TD
+    U[User Request] --> S[Supervisor Agent]
+    S --> R{Structured Routing Decision}
+    R -->|risk| A[Risk Agent]
+    R -->|pricing| B[Pricing Agent]
+    R -->|regulatory| C[Regulatory Agent]
+    R -->|finish| F[Final Answer]
+    A --> M[MCPAdapter]
+    B --> M
+    C --> M
+    M <-->|Streamable HTTP| T[Financial MCP Server]
+    T --> V[VaR and ES Tools]
+    T --> P[Black-Scholes Tool]
+    T --> K[Regulatory Search Tool]
+    K --> E[Azure OpenAI Embeddings]
+    K --> Q[Azure AI Search]
+    A --> X[Shared Specialist Results]
+    B --> X
+    C --> X
+    X --> S
+```
+
+All agents can share the same Azure model deployment while using separate prompts and tool sets.
+
+| Agent | Responsibility | Available tools |
+| --- | --- | --- |
+| Supervisor | Analyze tasks, delegate work and synthesize results | Specialist routing |
+| Risk Agent | Quantitative market risk | calculate_var, calculate_es |
+| Pricing Agent | European derivatives pricing | calculate_option_price |
+| Regulatory Agent | Historical Basel regulatory research | search_regulation |
+
+The supervisor delegates one specialist task at a time and reviews completed results before selecting the next action. Tool isolation is implemented at the application layer, not as server-side authorization.
+
+### 6.5 Human-in-the-loop Reporting Workflow
+
+```mermaid
+graph TD
+    A[Report Request] --> B[Multi-Agent Supervisor Workflow]
+    B --> C[Generated Report]
+    C --> D[Interrupt and Checkpoint]
+    D --> E{Human Approval}
+    E -->|Approve| F[Save Local Markdown Report]
+    E -->|Reject| G[Cancel Report Saving]
+    F --> H[End]
+    G --> H
+```
+
+The reporting workflow wraps the supervisor workflow. Approval controls the local report-saving operation, not the preceding model or retrieval requests.
 
 ## 7. Project Structure
 
@@ -363,7 +310,6 @@ azure-financial-ai-agent/
 ├── 01_azure_llm/
 │   ├── main.py
 │   └── agent.py
-│
 ├── 02_agent_development/
 │   ├── memory.py
 │   ├── tools.py
@@ -376,10 +322,8 @@ azure-financial-ai-agent/
 │   ├── langgraph_demo.py
 │   ├── langgraph_conditional.py
 │   └── lg_agent.py
-│
 ├── 03_rag/
-│   ├── data/
-│   │   └── basel_market_risk.pdf
+│   ├── data/                       # Local PDF files (not committed)
 │   ├── rag_demo.py
 │   ├── embedding_demo.py
 │   ├── similarity_demo.py
@@ -395,479 +339,405 @@ azure-financial-ai-agent/
 │   ├── blob_storage.py
 │   ├── rag_tools.py
 │   └── rag_agent.py
-│
+├── 04_mcp_multi_agent/
+│   ├── mcp_server_demo.py
+│   ├── mcp_client_demo.py
+│   ├── mcp_http_server.py
+│   ├── mcp_http_client.py
+│   ├── mcp_agent.py
+│   ├── financial_mcp_server.py
+│   ├── specialist_agents.py
+│   ├── supervisor_agent.py
+│   ├── hitl_demo.py
+│   └── supervisor_hitl.py
+├── reports/                        # Generated locally (not committed)
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-The original PDF is stored locally and in Azure Blob Storage.
-It is excluded from the public GitHub repository.
-
-Each learning module contains standalone examples demonstrating
-specific AI engineering concepts and their implementation.
+The repository is organized into standalone learning modules. The original PDF, generated reports and real credentials should remain outside version control.
 
 ## 8. Installation
 
-### 8.1 Clone the Repository
+### 8.1 Clone and Configure Python
 
 ```bash
 git clone https://github.com/charles00743/azure-financial-ai-agent.git
 cd azure-financial-ai-agent
-```
-
-### 8.2 Create a Virtual Environment
-
-```bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-### 8.3 Install Dependencies
-
-```bash
 pip install -r requirements.txt
-```
-
-### 8.4 Configure Environment Variables
-
-```bash
+pip check
 cp .env.example .env
 ```
 
-Fill in the Azure service credentials and deployment
-information in the .env file.
+Development and testing were performed on macOS using Python 3.14 and MCP SDK 2.3.0. Other Python versions and dependency combinations have not been systematically tested.
 
-### 8.5 Download the Regulatory PDF
+Node.js and npm/npx are additionally required if using MCP Inspector. They are not required for the Python-only MCP client demonstrations.
 
-Create the local document directory:
+### 8.2 Download the Regulatory PDF
 
 ```bash
 mkdir -p 03_rag/data
 ```
 
-Download the following publication from the
-Bank for International Settlements (BIS):
+Download the Bank for International Settlements publication *Minimum capital requirements for market risk*, January 2019 (revised February 2019):
 
-Minimum capital requirements for market risk,
-January 2019, revised February 2019.
+- Official PDF: https://www.bis.org/bcbs/publ/d457.pdf
+- Local path: `03_rag/data/basel_market_risk.pdf`
 
-Official source:
+This historical publication is used for educational purposes and is not included in the repository.
 
-https://www.bis.org/bcbs/publ/d457.pdf
+### 8.3 Configure Azure Resources
 
-Save the document as:
+- Azure OpenAI resource with GPT-4.1-mini and text-embedding-3-small deployments.
+- Azure AI Search service and an index configured for 1,536-dimensional vectors.
+- Azure Storage Account and private Blob container for the storage demonstration.
 
-```text
-03_rag/data/basel_market_risk.pdf
-```
-
-The document is a historical regulatory publication
-used for educational purposes.
-
-### 8.6 Configure Azure Resources
-
-The complete cloud-based RAG implementation requires:
-
-- An Azure OpenAI resource.
-- A GPT-4.1-mini model deployment.
-- A text-embedding-3-small model deployment.
-- An Azure AI Search service.
-- An Azure Storage Account.
-- A private Blob Storage container.
-
-Azure services may incur usage or infrastructure costs.
+Azure services may incur infrastructure and usage costs. Blob Storage is not required for querying an already populated search index.
 
 ## 9. Environment Variables
 
-### Azure OpenAI
+Configure the following values in the local `.env` file:
 
-```env
+```dotenv
+# Azure OpenAI
 AZURE_OPENAI_API_KEY=your_api_key
-AZURE_OPENAI_ENDPOINT=your_endpoint
+AZURE_OPENAI_ENDPOINT=https://your-resource.services.ai.azure.com/openai/v1/
 AZURE_OPENAI_DEPLOYMENT=gpt-4.1-mini
 AZURE_OPENAI_EMBEDDING_DEPLOYMENT=text-embedding-3-small
 AZURE_AI_PROJECT_ENDPOINT=your_project_endpoint
-```
 
-### Azure AI Search
-
-```env
-AZURE_SEARCH_ENDPOINT=your_search_endpoint
+# Azure AI Search
+AZURE_SEARCH_ENDPOINT=https://your-search-service.search.windows.net
 AZURE_SEARCH_API_KEY=your_search_api_key
 AZURE_SEARCH_INDEX_NAME=basel-risk-index
-```
 
-### Azure Blob Storage
-
-```env
+# Azure Blob Storage
 AZURE_STORAGE_CONNECTION_STRING=your_connection_string
 AZURE_STORAGE_CONTAINER=regulatory-documents
 ```
 
-All credentials are managed through environment variables.
+The project endpoint is included for configuration reference and is not required by the current direct OpenAI SDK calls. The MCP HTTP endpoint is currently configured in the Python examples as `http://127.0.0.1:8000/mcp`.
 
-Never commit real API keys, connection strings or other
-sensitive credentials to GitHub.
+Never commit real API keys, storage connection strings, sensitive reports or other credentials to GitHub.
 
 ## 10. Usage
 
-Run all commands from the project root directory.
+Run commands from the project root with the virtual environment activated.
 
 ### 10.1 Azure OpenAI Fundamentals
 
-Test the Azure OpenAI connection:
-
 ```bash
 python 01_azure_llm/main.py
-```
-
-Run native function calling:
-
-```bash
 python 01_azure_llm/agent.py
 ```
 
-### 10.2 AI Agent Development
-
-Run the native multi-tool agent:
+### 10.2 Agent Development
 
 ```bash
 python 02_agent_development/multi_agent.py
-```
-
-Run the LangChain agent with memory:
-
-```bash
 python 02_agent_development/lc_memory_agent.py
-```
-
-Run the custom LangGraph agent:
-
-```bash
 python 02_agent_development/lg_agent.py
 ```
 
-### 10.3 RAG Fundamentals
+The historical filename `multi_agent.py` refers to a native single-agent implementation with multiple tools. The supervisor-based multi-agent implementation is in Day 4.
 
-Test text embeddings:
+### 10.3 RAG Fundamentals and Local RAG
 
 ```bash
+python 03_rag/rag_demo.py
 python 03_rag/embedding_demo.py
-```
-
-Compare cosine similarity:
-
-```bash
 python 03_rag/similarity_demo.py
-```
-
-Run exact vector search:
-
-```bash
 python 03_rag/vector_search.py
-```
-
-Process PDF documents:
-
-```bash
 python 03_rag/document_loader.py
-```
-
-### 10.4 Local RAG
-
-Run the native Python RAG pipeline:
-
-```bash
 python 03_rag/local_rag.py
-```
-
-Run the LangChain RAG pipeline:
-
-```bash
 python 03_rag/langchain_rag.py
 ```
 
-### 10.5 Azure AI Search
+### 10.4 Azure AI Search
 
-Test the Azure Search connection:
+Initialize the search index and ingest documents:
 
 ```bash
 python 03_rag/azure_search_demo.py
-```
-
-Create the cloud search index:
-
-```bash
 python 03_rag/create_search_index.py
-```
-
-Generate embeddings and upload document chunks:
-
-```bash
 python 03_rag/upload_search_documents.py
 ```
 
-Compare keyword, vector and hybrid search:
+After initial indexing, query the persistent cloud index:
 
 ```bash
 python 03_rag/search_comparison.py
-```
-
-Run the cloud-based RAG pipeline:
-
-```bash
 python 03_rag/azure_rag.py
 ```
 
-The index creation and document ingestion steps are
-required during initial setup or document updates.
-They do not need to be repeated for every query.
+Existing documents do not need to be re-embedded for each query.
 
-### 10.6 Azure Blob Storage
-
-Test PDF upload, listing and download:
+### 10.5 Azure Blob Storage
 
 ```bash
 python 03_rag/blob_storage.py
-```
-
-Verify file integrity:
-
-```bash
 shasum -a 256 03_rag/data/basel_market_risk.pdf
 shasum -a 256 03_rag/data/downloaded_basel_market_risk.pdf
 ```
 
-Remove the downloaded duplicate after verification
-to prevent duplicate document ingestion.
+After verification, remove the downloaded duplicate to avoid duplicate ingestion:
 
 ```bash
 rm 03_rag/data/downloaded_basel_market_risk.pdf
 ```
 
-### 10.7 Integrated Financial RAG Agent
-
-Run the complete financial AI agent:
+### 10.6 Integrated Financial RAG Agent
 
 ```bash
+python 03_rag/rag_tools.py
 python 03_rag/rag_agent.py
 ```
 
-Example questions:
+The interactive single-agent application supports `reset` and `exit` commands.
 
-```text
-Explain Value at Risk.
+### 10.7 MCP Server, Client and Inspector
 
-My portfolio is worth 1 million euros
-with daily volatility of 2%.
+Run the STDIO client demonstration. The client starts its own server subprocess:
 
-Calculate my 99% one-day VaR and Expected Shortfall.
-
-What confidence level is used for Expected Shortfall
-under the Basel internal models approach?
-
-Retrieve the Basel ES confidence level and calculate
-the one-day parametric Expected Shortfall for my portfolio.
-
-Price a European call with S=100, K=100,
-T=1, r=5% and volatility=20%.
+```bash
+python 04_mcp_multi_agent/mcp_client_demo.py
 ```
 
-Conversation commands:
+Launch MCP Inspector:
 
-- reset: Start a new conversation.
-- exit: Terminate the application.
+```bash
+npx -y @modelcontextprotocol/inspector .venv/bin/python 04_mcp_multi_agent/mcp_server_demo.py
+```
+
+### 10.8 Streamable HTTP MCP
+
+Terminal 1:
+
+```bash
+python 04_mcp_multi_agent/mcp_http_server.py
+```
+
+Terminal 2:
+
+```bash
+python 04_mcp_multi_agent/mcp_http_client.py
+```
+
+The local endpoint is `http://127.0.0.1:8000/mcp`.
+
+### 10.9 Financial MCP Agent
+
+Stop the demonstration HTTP server before starting the financial server on the same port.
+
+Terminal 1:
+
+```bash
+python 04_mcp_multi_agent/financial_mcp_server.py
+```
+
+Keep the server running. In terminal 2:
+
+```bash
+python 04_mcp_multi_agent/mcp_agent.py
+```
+
+### 10.10 Supervisor Multi-Agent System
+
+With the financial MCP server running, test the individual specialists or automatic supervisor routing:
+
+```bash
+python 04_mcp_multi_agent/specialist_agents.py
+python 04_mcp_multi_agent/supervisor_agent.py
+```
+
+Example requests:
+
+```text
+Calculate the 99% one-day VaR and Expected Shortfall for a portfolio
+worth 1 million euros with daily volatility of 2%.
+
+Price a European call with S=100, K=100, T=1, r=5% and volatility=20%.
+
+What confidence level is used for Expected Shortfall under the Basel
+internal models approach?
+
+Retrieve the Basel ES confidence level, then calculate the one-day
+parametric Expected Shortfall for a portfolio worth 1 million euros
+with daily volatility of 2%.
+```
+
+The supervisor currently initializes a new task state for each request; cross-turn memory is not yet implemented in this workflow.
+
+### 10.11 Human-in-the-loop Reporting
+
+Test the standalone approval demonstration (no Azure or MCP connection needed):
+
+```bash
+python 04_mcp_multi_agent/hitl_demo.py
+```
+
+With the financial MCP server running, execute the integrated reporting workflow:
+
+```bash
+python 04_mcp_multi_agent/supervisor_hitl.py
+```
+
+Example request:
+
+```text
+Generate a financial risk report for a portfolio worth 1 million euros
+with daily volatility of 2%. Calculate the 99% one-day VaR and
+Expected Shortfall.
+```
+
+Review the generated report and enter `yes` or `no` at the approval prompt. Approved reports are designed to be saved to `reports/risk_report_<uuid>.md`; rejected reports are not saved.
 
 ## 11. Experimental Results
 
 ### 11.1 Quantitative Financial Calculations
 
-Portfolio assumptions:
+Assumptions: portfolio value EUR 1,000,000, daily volatility 2%, normally distributed returns with zero mean, one-day horizon.
 
-- Portfolio value: EUR 1,000,000
-- Daily volatility: 2%
-- Return distribution: Normal
-- Expected daily return: Zero
-- Risk horizon: One day
-
-| Confidence Level | Parametric VaR | Parametric ES |
+| Confidence Level | Parametric VaR (EUR) | Parametric ES (EUR) |
 | --- | ---: | ---: |
-| 95% | EUR 32,897.07 | EUR 41,254.26 |
-| 97.5% | EUR 39,199.28 | EUR 46,756.06 |
-| 99% | EUR 46,526.96 | EUR 53,304.28 |
+| 95% | 32,897.07 | 41,254.26 |
+| 97.5% | 39,199.28 | 46,756.06 |
+| 99% | 46,526.96 | 53,304.28 |
 
-### 11.2 Black-Scholes Option Pricing
+Black-Scholes European call with spot 100, strike 100, maturity 1 year, risk-free rate 5% and annual volatility 20%: **10.4506**.
 
-European call option parameters:
-
-- Spot price: 100
-- Strike price: 100
-- Time to maturity: 1 year
-- Risk-free rate: 5%
-- Volatility: 20%
-
-Calculated option price: 10.4506
-
-### 11.3 Regulatory Knowledge Base
+### 11.2 Regulatory Knowledge Base
 
 | Parameter | Value |
 | --- | --- |
-| Source document | Basel Market Risk Standard |
-| Publication year | 2019 |
-| Original PDF size | 1,345,132 bytes |
-| Fixed-size document chunks | 514 |
-| Chunk size | 1,000 characters |
+| Source | Basel Market Risk Standard (2019) |
+| PDF size | 1,345,132 bytes |
+| Document chunks | 514 |
+| Fixed chunk size | 1,000 characters |
 | Chunk overlap | 200 characters |
 | Embedding model | text-embedding-3-small |
 | Vector dimensions | 1,536 |
 | Vector algorithm | HNSW |
 | Keyword ranking | BM25 |
 | Hybrid ranking | RRF |
-| Final Top-K | 5 |
-| Vector search candidates | 20 |
+| RAG final Top-K | 5 |
+| RAG vector candidates | 20 |
 
-### 11.4 Regulatory Question Answering
+### 11.3 Regulatory Question Answering
 
-Example question:
+Example question: What confidence level is used for Expected Shortfall under the Basel internal models approach?
 
-> What confidence level is used for Expected Shortfall
-> under the Basel internal models approach?
+- Retrieved confidence level: 97.5%, one-tailed.
+- Source: `basel_market_risk.pdf`, PDF page 95, paragraph MAR33.3.
+- Both native Python and LangChain RAG demonstrations retrieved the relevant confidence level.
 
-Retrieved regulatory parameter:
+### 11.4 Retrieval Methods
 
-- Confidence level: 97.5%.
-- Confidence type: One-tailed.
-- Document: basel_market_risk.pdf.
-- PDF page: 95.
-- Regulatory paragraph: MAR33.3.
-
-Both the native Python RAG pipeline and the LangChain RAG
-pipeline successfully retrieved relevant excerpts and
-returned the same confidence level.
-
-### 11.5 Combined Regulatory Retrieval and Calculation
-
-The integrated agent was tested on a task requiring both
-regulatory information retrieval and quantitative calculation.
-
-The agent:
-
-1. Retrieved the Basel Expected Shortfall confidence level.
-2. Used the portfolio information from conversation memory.
-3. Called the Expected Shortfall calculation tool.
-4. Generated an answer with the financial result
-   and regulatory source reference.
-
-Result:
-
-- Portfolio value: EUR 1,000,000.
-- Daily volatility: 2%.
-- Retrieved confidence level: 97.5%.
-- One-day parametric ES: approximately EUR 46,756.
-
-This is an illustrative parametric ES calculation,
-not a complete FRTB regulatory capital calculation.
-
-### 11.6 Blob Storage Validation
-
-Successfully tested:
-
-- PDF upload.
-- Cloud document listing.
-- PDF download.
-- SHA-256 file integrity verification.
-
-The original and downloaded PDF files produced
-identical SHA-256 hashes, confirming file integrity.
-
-### 11.7 Retrieval Methods
-
-The project implements and compares three search approaches:
-
-| Method | Algorithm | Main Purpose |
+| Method | Algorithm | Main purpose |
 | --- | --- | --- |
-| Keyword Search | BM25 | Exact financial terminology |
-| Vector Search | HNSW | Semantic similarity |
-| Hybrid Search | RRF | Combined keyword and semantic retrieval |
+| Keyword search | BM25 | Financial terminology and lexical matching |
+| Vector search | HNSW | Semantic similarity |
+| Hybrid search | RRF | Combined ranking |
 
-A systematic quantitative evaluation of retrieval quality
-is planned for the evaluation phase.
+Raw scores from different retrieval algorithms are not directly comparable. Systematic retrieval-quality benchmarking is planned.
+
+### 11.5 Blob Storage Validation
+
+PDF upload, listing and download were successfully tested. The original and downloaded files had identical SHA-256 hashes, verifying file integrity.
+
+### 11.6 MCP Validation
+
+| Test | Observed result |
+| --- | --- |
+| Dynamic tool discovery | Three demonstration tools discovered |
+| Automatic JSON Schema generation | Passed |
+| STDIO communication | Passed |
+| Streamable HTTP communication | Successful requests and subsequent agent calls |
+| Addition | 30.0 |
+| Investment profit | 200.0 |
+| Percentage return | 20.0 |
+| Invalid initial investment | Tool error returned without crashing the client |
+| Client connection cleanup | Passed |
+| Financial MCP integration | Successful regulatory and ES calls in supervisor test |
+
+The invalid-input test also showed that the SDK returned a generic tool error to the client while preserving the original exception in server logs.
+
+### 11.7 Multi-Agent Sequential Execution
+
+Test request: retrieve the historical Basel ES confidence level, then calculate one-day parametric ES for a portfolio worth EUR 1 million with daily volatility of 2%.
+
+Observed execution:
+
+```text
+Supervisor -> Regulatory Agent
+Regulatory Agent -> MCP search_regulation -> Azure AI Search
+Regulatory Agent -> 97.5%, PDF page 95
+Supervisor -> Risk Agent
+Risk Agent -> MCP calculate_es(confidence=0.975)
+Risk Agent -> approximately EUR 46,756
+Supervisor -> Finish
+Specialist executions: 2
+```
+
+This test demonstrates successful sequential task delegation, cross-agent information transfer, remote MCP tool invocation and final answer synthesis.
+
+The result is an illustrative one-day parametric ES, not a complete FRTB regulatory capital calculation. The observed final answer also contained an imprecise tail-loss interpretation and omitted some limitations; these issues are candidates for the evaluation phase.
+
+### 11.8 Human-in-the-loop
+
+The standalone approval demonstration and integrated reporting workflow implement separate approval and rejection paths using LangGraph checkpointing and interruption. The integrated workflow writes an approved report to a local Markdown file. Detailed automated assertions and saved-report verification remain to be documented.
 
 ## 12. Current Limitations and Future Improvements
 
 ### Current Limitations
 
-- Conversation memory is stored in memory and is lost
-  when the application terminates.
-- The regulatory knowledge base uses a historical
-  Basel publication rather than a continuously updated source.
-- Fixed-size and recursive chunking may not fully preserve
-  complex financial tables and mathematical formulas.
-- Retrieval and citation accuracy require further evaluation.
-- Strict sequential tool execution is not yet enforced
-  for tasks with dependent tool calls.
-- Blob Storage ingestion is not yet automated.
-- Azure authentication currently uses API keys
-  and storage connection strings.
-- The current implementation is a single-agent system
-  with multiple tools.
+- Regulatory knowledge is based on a historical Basel publication, not a continuously updated compliance source.
+- Document chunking may not fully preserve complex tables and mathematical formulas.
+- Retrieval relevance, citation accuracy and generated financial explanations require systematic evaluation.
+- Single-agent conversation memory and approval checkpoints are stored in memory.
+- Supervisor state is reset for each user request.
+- Specialist agents execute sequentially, with additional model calls, latency and token costs.
+- Supervisor routing is LLM-driven; regulatory dependencies are not yet enforced through deterministic business rules.
+- Tool isolation is application-level rather than server-side access control.
+- The MCP server is local and does not have production-grade authentication or HTTPS.
+- Azure authentication currently uses API keys and a storage connection string.
+- Blob Storage ingestion is not automated.
+- Reviewer authentication, persistent audit logs and durable approval records are not implemented.
+- The application itself has not yet been containerized or deployed to Azure.
 
 ### Future Improvements
 
-- Model Context Protocol server and client integration.
-- Multi-agent orchestration.
-- Supervisor and specialist agent architectures.
-- Deterministic execution of dependent tool calls.
-- Human-in-the-loop workflows.
+- FastAPI REST endpoints and asynchronous request handling.
+- Docker containerization and Azure Container Apps deployment.
+- Chainlit web interface for financial chat and approval workflows.
+- Standard Python package structure and centralized configuration.
+- Deterministic execution of dependent regulatory and calculation tasks.
+- Persistent conversation memory and checkpoints.
+- Parallel execution of independent specialist tasks.
+- Structured financial results and stronger business parameter validation.
 - Automated document ingestion from Azure Blob Storage.
-- Support for additional Basel and EBA regulatory documents.
-- Advanced document processing and table extraction.
-- Retrieval reranking and relevance filtering.
-- Automated citation validation.
-- Persistent conversation memory.
-- Microsoft Entra ID and Managed Identity authentication.
-- REST API development with FastAPI.
-- Docker containerization.
-- Azure Container Apps deployment.
-- Automated testing and agent evaluation.
-- Retrieval accuracy, latency and token cost benchmarking.
-- CI/CD integration.
+- Additional Basel and EBA documents, improved table extraction and reranking.
+- Microsoft Entra ID, Managed Identity and server-side authorization.
+- Reviewer authentication and durable audit logs.
+- Automated citation validation, unit tests and integration tests.
+- Retrieval accuracy, routing accuracy, latency and token cost benchmarking.
+- Logging, observability and CI/CD integration.
 
 ## 13. Disclaimer
 
-This project is developed for educational and research purposes.
+This project is developed for educational and research purposes. It is not intended for production financial decision-making, investment advice or regulatory compliance certification.
 
-It is not intended for production financial decision-making,
-investment advice or regulatory compliance certification.
-
-Financial calculations are based on simplified mathematical
-assumptions and should not be interpreted as complete
-regulatory capital calculations.
-
-Regulatory information is retrieved from a historical
-Basel publication and may not reflect the latest
-applicable regulatory requirements.
-
-All AI-generated answers and source citations should
-be independently verified before professional use.
+Financial calculations are based on simplified mathematical assumptions. Regulatory information is retrieved from a historical Basel publication and may not reflect current applicable requirements. AI-generated answers, citations and reports must be independently verified before professional use. Human approval in the prototype does not constitute independent regulatory or financial validation.
 
 ## 14. Author
 
 Jiajun Wang
 
-- MSc in Quantitative Finance - Université Paris-Saclay
-- MSc in Mathematical Engineering - Sorbonne Université
+- MSc in Quantitative Finance — Université Paris-Saclay
+- MSc in Mathematical Engineering — Sorbonne Université
 
-Areas of interest:
-
-- Quantitative Finance
-- Financial Risk Management
-- Mathematical Modelling
-- Generative AI
-- AI Engineering
-- Large Language Models
-- Retrieval-Augmented Generation
-- Cloud Computing
-- Financial Technology
+Areas of interest: Quantitative Finance, Financial Risk Management, Mathematical Modelling, Generative AI, AI Engineering, RAG, Agentic AI and Cloud Computing.
