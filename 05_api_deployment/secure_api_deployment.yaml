@@ -1,0 +1,40 @@
+
+properties:
+  template:
+    revisionSuffix: secure-v2-final
+    containers:
+      - name: financial-agent-api
+        image: financialriskacr.azurecr.io/financial-ai-agent:v2
+
+        command:
+          - uvicorn
+
+        args:
+          - secure_api:app
+          - --app-dir=05_api_deployment
+          - --host=0.0.0.0
+          - --port=8001
+
+        resources:
+          cpu: 0.5
+          memory: 1Gi
+
+        env:
+          - name: AZURE_OPENAI_API_KEY
+            secretRef: openai-api-key
+
+          - name: AZURE_OPENAI_ENDPOINT
+            value: https://financial-risk-agent-resource.services.ai.azure.com/openai/v1/
+
+          - name: AZURE_OPENAI_DEPLOYMENT
+            value: gpt-4.1-mini
+
+          - name: MCP_SERVER_URL
+            value: https://financial-mcp-server.internal.blackcoast-d2a53228.francecentral.azurecontainerapps.io/mcp
+
+          - name: FINANCIAL_API_TOKEN
+            secretRef: financial-api-token
+
+    scale:
+      minReplicas: 1
+      maxReplicas: 1

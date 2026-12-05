@@ -1,0 +1,63 @@
+
+services:
+
+  # 1. Financial MCP tool service
+  mcp-server:
+
+    image: financial-ai-agent:local
+
+    command:
+      - python
+      - 05_api_deployment/mcp_server.py
+
+    env_file:
+      - .env
+
+    environment:
+      MCP_HOST: "0.0.0.0"
+      MCP_PORT: "8000"
+
+    expose:
+      - "8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import socket; socket.create_connection(('127.0.0.1', 8000), timeout=2).close()"
+
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 15s
+
+  # 2. Financial AI backend service
+  api-server:
+
+    image: financial-ai-agent:local
+
+    command:
+      - python
+      - -m
+      - uvicorn
+      - agent_api:app
+      - --app-dir
+      - 05_api_deployment
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8001"
+
+    env_file:
+      - .env
+
+    environment:
+      MCP_SERVER_URL: "http://mcp-server:8000/mcp"
+
+    ports:
+      - "127.0.0.1:8001:8001"
+
+    depends_on:
+      mcp-server:
+        condition: service_healthy
