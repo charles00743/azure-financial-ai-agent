@@ -2,7 +2,7 @@
 
 An end-to-end financial AI engineering project combining quantitative finance, financial risk management, large language models, retrieval-augmented generation (RAG), Model Context Protocol (MCP), and multi-agent orchestration on Microsoft Azure.
 
-The project progressively evolves from native OpenAI API calls to a cloud-connected financial AI system with specialist agents, independent tool services, regulatory document retrieval, and human-controlled report generation. Application deployment and a web interface are planned.
+The project progressively evolves from native OpenAI API calls to a cloud-connected financial AI system with specialist agents, independent tool services, regulatory document retrieval, and human-controlled report generation. The backend is now containerized and deployed to Azure Container Apps, with an authenticated public HTTPS API and an internal MCP service. A Chainlit web interface is planned.
 
 ## 1. Project Objectives
 
@@ -26,18 +26,20 @@ The project progressively evolves from native OpenAI API calls to a cloud-connec
 | Programming | Python, asyncio, NumPy |
 | AI frameworks | OpenAI Python SDK, LangChain, LangGraph |
 | Models | GPT-4.1-mini, text-embedding-3-small |
-| Cloud services | Microsoft Foundry, Azure OpenAI, Azure AI Search, Azure Blob Storage |
+| Cloud services | Microsoft Foundry, Azure OpenAI, Azure AI Search, Azure Blob Storage, Azure Container Registry, Azure Container Apps |
 | Document processing | PyPDF, LangChain text splitters |
 | Information retrieval | Embeddings, Cosine Similarity, HNSW, BM25, RRF, Hybrid Search, OData filters |
 | Tool integration | MCP Python SDK 2.3.0, MCP Inspector, MCPAdapter |
 | Communication | STDIO, Streamable HTTP, JSON-RPC for legacy MCP sessions |
 | Structured data | JSON Schema, Pydantic, TypedDict |
 | Workflow orchestration | Supervisor routing, specialist agents, checkpoints, human-in-the-loop |
+| API development | FastAPI, Uvicorn, Pydantic, REST, HTTP, JSON |
+| Containerization | Docker, Docker Compose, Buildx, Linux AMD64 |
+| Cloud deployment | Azure CLI, Bash, YAML, revisions, internal and external ingress, scale to zero |
+| Security | Managed Identity, RBAC (AcrPull), Azure Container Apps Secrets, HTTPS, Bearer token middleware |
 
 ### Planned Technologies
 
-- FastAPI and REST APIs
-- Docker and Azure Container Apps
 - Chainlit web interface
 - Persistent checkpoint storage
 - Automated testing, RAG evaluation, observability and CI/CD
@@ -50,7 +52,7 @@ The project progressively evolves from native OpenAI API calls to a cloud-connec
 | 2 | AI Agents, Memory, LangChain and LangGraph | Completed |
 | 3 | RAG, Azure AI Search and Azure Blob Storage | Completed |
 | 4 | MCP, Multi-Agent Systems and Human-in-the-loop | Completed |
-| 5 | FastAPI, Docker and Azure Deployment | Planned |
+| 5 | FastAPI, Docker and Azure Deployment | Completed |
 | 6 | Financial AI Agent Integration and Chainlit UI | Planned |
 | 7 | Evaluation, Testing and Documentation | Planned |
 
@@ -154,6 +156,28 @@ Completion refers to the learning modules and prototype implementation, not prod
 - Composition of the supervisor workflow with a reporting workflow.
 - UUID-based report identification and local Markdown report storage after approval.
 - Separation of read-only analysis and report-saving side effects.
+
+### 4.12 REST API Development
+
+- FastAPI endpoints for health checks, financial calculations and supervisor-based chat.
+- Pydantic request validation and structured response models.
+- Asynchronous multi-agent execution with request identifiers, specialist traces and execution timing.
+- Request timeout handling and HTTP error responses.
+- Local and cloud Python API clients using the standard-library HTTP client.
+
+### 4.13 Docker and Azure Deployment
+
+- Reusable Python 3.14 Linux container image for both FastAPI and the independent MCP service.
+- Docker Compose service discovery and dependency startup checks for local development.
+- Cross-platform AMD64 image builds from an ARM64 Mac using Docker Buildx.
+- Private Azure Container Registry with versioned images (`v1` and `v2`).
+- Azure Container Apps deployment in France Central, with a shared environment and internal HTTPS communication.
+- User-assigned Managed Identity and the AcrPull role for private registry access; registry administrator access disabled.
+- Application-level secrets referenced by environment variables; no real `.env` file included in the Docker image.
+- Bearer token authentication middleware protecting business endpoints, with a public health endpoint.
+- YAML-based revision deployment with explicit command and argument arrays.
+- External HTTPS ingress for the API only; MCP remains internal.
+- HTTP-based scaling configuration of zero to one replica per application.
 
 ## 5. Financial and Regulatory Tools
 
@@ -303,6 +327,26 @@ graph TD
 
 The reporting workflow wraps the supervisor workflow. Approval controls the local report-saving operation, not the preceding model or retrieval requests.
 
+### 6.6 Cloud Deployment Architecture
+
+```mermaid
+graph TD
+    U[Local Python API Client] -->|HTTPS and Bearer Token| A
+    subgraph ACA[Azure Container Apps Environment]
+        A[Secure FastAPI - port 8001] --> S[Supervisor and Specialist Agents]
+        S -->|Internal HTTPS MCP| M[Financial MCP Server - port 8000]
+        M --> T[Financial Calculation Tools]
+        M --> R[Regulatory Retrieval]
+    end
+    S --> L[Azure OpenAI GPT-4.1-mini]
+    R --> E[Azure OpenAI Embeddings]
+    R --> Q[Azure AI Search]
+    G[Private Azure Container Registry] -.->|Managed Identity and AcrPull| A
+    G -.->|Managed Identity and AcrPull| M
+```
+
+Both services reuse the same application image with different startup commands. The API uses the authenticated `v2` image; the MCP service retains `v1` with internal ingress. The two services use separate runtime environment configurations. The API does not require the Azure Search API key; retrieval is delegated to the MCP service.
+
 ## 7. Project Structure
 
 ```text
@@ -350,7 +394,22 @@ azure-financial-ai-agent/
 │   ├── supervisor_agent.py
 │   ├── hitl_demo.py
 │   └── supervisor_hitl.py
+├── 05_api_deployment/
+│   ├── api_demo.py
+│   ├── financial_api.py
+│   ├── agent_api.py
+│   ├── api_client.py
+│   ├── mcp_server.py
+│   ├── deploy_mcp.sh
+│   ├── deploy_api.sh
+│   ├── secure_api.py
+│   ├── secure_api_deployment.yaml
+│   └── cloud_api_client.py
 ├── reports/                        # Generated locally (not committed)
+├── Dockerfile
+├── compose.yaml
+├── .dockerignore
+├── constraints.txt
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -368,14 +427,14 @@ git clone https://github.com/charles00743/azure-financial-ai-agent.git
 cd azure-financial-ai-agent
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -c constraints.txt
 pip check
 cp .env.example .env
 ```
 
 Development and testing were performed on macOS using Python 3.14 and MCP SDK 2.3.0. Other Python versions and dependency combinations have not been systematically tested.
 
-Node.js and npm/npx are additionally required if using MCP Inspector. They are not required for the Python-only MCP client demonstrations.
+The constraints file records the development environment dependency versions; platform compatibility should be checked when reproducing the build. Docker Desktop (or a compatible Docker Engine with Compose and Buildx) and Azure CLI are required for Day 5 deployment. Node.js and npm/npx are additionally required if using MCP Inspector. They are not required for the Python-only MCP client demonstrations.
 
 ### 8.2 Download the Regulatory PDF
 
@@ -395,6 +454,9 @@ This historical publication is used for educational purposes and is not included
 - Azure OpenAI resource with GPT-4.1-mini and text-embedding-3-small deployments.
 - Azure AI Search service and an index configured for 1,536-dimensional vectors.
 - Azure Storage Account and private Blob container for the storage demonstration.
+- Private Azure Container Registry (Basic SKU in the demonstrated environment).
+- Azure Container Apps environment and two container applications.
+- User-assigned Managed Identity with AcrPull scoped to the registry (for the registry RBAC permission mode used in this project).
 
 Azure services may incur infrastructure and usage costs. Blob Storage is not required for querying an already populated search index.
 
@@ -418,9 +480,14 @@ AZURE_SEARCH_INDEX_NAME=basel-risk-index
 # Azure Blob Storage
 AZURE_STORAGE_CONNECTION_STRING=your_connection_string
 AZURE_STORAGE_CONTAINER=regulatory-documents
+
+# MCP and authenticated cloud API
+MCP_SERVER_URL=http://127.0.0.1:8000/mcp
+FINANCIAL_API_URL=https://your-container-app.azurecontainerapps.io
+FINANCIAL_API_TOKEN=your_generated_api_token
 ```
 
-The project endpoint is included for configuration reference and is not required by the current direct OpenAI SDK calls. The MCP HTTP endpoint is currently configured in the Python examples as `http://127.0.0.1:8000/mcp`.
+The project endpoint is included for configuration reference and is not required by the current direct OpenAI SDK calls. The earlier MCP examples use `http://127.0.0.1:8000/mcp`. The deployment API reads `MCP_SERVER_URL` from its environment; Docker Compose and Azure override it for their respective networks. Generate the shared API token locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"` and keep it private.
 
 Never commit real API keys, storage connection strings, sensitive reports or other credentials to GitHub.
 
@@ -596,6 +663,145 @@ Expected Shortfall.
 
 Review the generated report and enter `yes` or `no` at the approval prompt. Approved reports are designed to be saved to `reports/risk_report_<uuid>.md`; rejected reports are not saved.
 
+### 10.12 Local REST API
+
+Run the introductory API or the calculation-only API (one at a time):
+
+```bash
+python -m uvicorn api_demo:app --app-dir 05_api_deployment --host 127.0.0.1 --port 8001
+# Alternatively:
+python -m uvicorn financial_api:app --app-dir 05_api_deployment --host 127.0.0.1 --port 8001
+```
+
+For the integrated API, start the financial MCP service in one terminal:
+
+```bash
+python 05_api_deployment/mcp_server.py
+```
+
+In another terminal, with the virtual environment activated:
+
+```bash
+python -m uvicorn agent_api:app --app-dir 05_api_deployment --host 127.0.0.1 --port 8001
+```
+
+Use `python 05_api_deployment/api_client.py` in a third terminal or visit `http://127.0.0.1:8001/docs`. The original API is for local or internal use only; it has no authentication middleware.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Basic application liveness |
+| POST | `/calculate/var` | Parametric VaR |
+| POST | `/calculate/es` | Parametric ES |
+| POST | `/calculate/option` | European option pricing |
+| POST | `/chat` | Supervisor-based financial agent |
+
+Example calculation request:
+
+```bash
+curl http://127.0.0.1:8001/calculate/var \
+  -H 'Content-Type: application/json' \
+  -d '{"portfolio_value":1000000,"volatility":0.02,"confidence":0.99}'
+```
+
+### 10.13 Local Docker Compose
+
+From the project root, with Docker running and `.env` configured:
+
+```bash
+docker build -t financial-ai-agent:local .
+docker compose up -d
+docker compose ps
+curl http://127.0.0.1:8001/health
+```
+
+Compose overrides the MCP server host to `0.0.0.0` and configures the API with `http://mcp-server:8000/mcp`. Only the API port is published on the local loopback interface. The original Compose configuration runs the unauthenticated learning API and should not be exposed publicly.
+
+Stop local services when finished:
+
+```bash
+docker compose down
+```
+
+### 10.14 Azure Image Build and Registry
+
+The demonstrated Azure deployment uses Linux AMD64 images. Build from the project root:
+
+```bash
+docker buildx build --platform linux/amd64 --load -t financial-ai-agent:azure-v2 .
+docker image inspect financial-ai-agent:azure-v2 --format '{{.Os}}/{{.Architecture}}'
+docker run --rm --platform linux/amd64 financial-ai-agent:azure-v2 pip check
+docker run --rm --platform linux/amd64 financial-ai-agent:azure-v2 \
+  sh -c 'test -f /app/05_api_deployment/secure_api.py && test ! -f /app/.env && echo PASS'
+```
+
+Authenticate to your own registry and upload the image (replace the example registry name):
+
+```bash
+az login
+ACR_NAME=your-registry-name
+az acr login --name "$ACR_NAME"
+ACR_LOGIN_SERVER=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
+docker tag financial-ai-agent:azure-v2 "$ACR_LOGIN_SERVER/financial-ai-agent:v2"
+docker push "$ACR_LOGIN_SERVER/financial-ai-agent:v2"
+```
+
+The original deployment used a separately built `v1` image for the MCP server and initial internal API. The `v2` image includes the secure API entry point.
+
+### 10.15 Azure Container Apps Deployment
+
+The deployment scripts are learning examples and require resource names, model deployment names, endpoints and secrets appropriate to the target subscription. Replace environment-specific values before reuse. Do not use the initial `deploy_api.sh` to expose an unauthenticated API publicly.
+
+Deployment sequence:
+
+1. Register the required Azure resource providers (`Microsoft.App` and `Microsoft.OperationalInsights`) and create the Container Apps environment.
+2. Create a user-assigned Managed Identity and grant AcrPull on the private registry. Ensure the registry supports the authentication mode required by Container Apps.
+3. Deploy the internal MCP server with `deploy_mcp.sh`, after configuring the script and local `.env` for your resources.
+4. Deploy the initial API internally with `deploy_api.sh` to establish its registry authentication, secrets and environment configuration.
+5. Create the `financial-api-token` application secret and configure the `FINANCIAL_API_TOKEN` environment variable via `secretRef`.
+6. Adapt `secure_api_deployment.yaml` to the target environment and update the API using the structured YAML configuration.
+7. Verify the secure revision starts, accepts valid tokens and rejects missing or invalid tokens. Deactivate all older unauthenticated revisions before enabling external HTTPS ingress.
+8. Confirm public health and unauthorized-request responses, then test an authenticated business request.
+9. Configure both applications to scale between zero and one replica and verify that older revisions are inactive.
+
+Example update (after preparing the application and its secrets):
+
+```bash
+az containerapp update \
+  --name financial-agent-api \
+  --resource-group your-resource-group \
+  --yaml 05_api_deployment/secure_api_deployment.yaml
+```
+
+The YAML explicitly represents Uvicorn arguments as an array. This resolved a deployment issue where CLI option parsing and Portal text fields passed arguments incorrectly. Inspect the resulting revision and startup logs before assigning traffic or enabling public access.
+
+The prototype uses application secrets rather than Key Vault. Shell scripts should only source trusted local configuration; avoid tracing commands that handle secrets. The deployment scripts use the original internal API for initial setup, and the final secure revision is configured separately through YAML.
+
+### 10.16 Authenticated Cloud API Client
+
+Set `FINANCIAL_API_URL` to your own public HTTPS API base URL and `FINANCIAL_API_TOKEN` to the matching secret in `.env`.
+
+```bash
+python 05_api_deployment/cloud_api_client.py
+```
+
+Example prompt:
+
+```text
+Calculate 99% VaR for a EUR 1 million portfolio with 2% daily volatility.
+```
+
+The client sends a Bearer-authenticated JSON request to `/chat` and displays the answer, request ID, specialist execution count, specialist tasks, server execution time and total client response time. Enter `exit` to quit. Local Docker services are not required when using the cloud client.
+
+For a public endpoint, test without a token:
+
+```bash
+curl -i "$API_URL/health"
+curl -i "$API_URL/chat" -H 'Content-Type: application/json' \
+  -d '{"question":"What is VaR?"}'
+```
+
+Set `API_URL` in the shell to your own HTTPS endpoint first. Expected responses are HTTP 200 for health and HTTP 401 for unauthenticated chat. If authentication fails open, immediately restore internal ingress.
+
 ## 11. Experimental Results
 
 ### 11.1 Quantitative Financial Calculations
@@ -691,6 +897,41 @@ The result is an illustrative one-day parametric ES, not a complete FRTB regulat
 
 The standalone approval demonstration and integrated reporting workflow implement separate approval and rejection paths using LangGraph checkpointing and interruption. The integrated workflow writes an approved report to a local Markdown file. Detailed automated assertions and saved-report verification remain to be documented.
 
+### 11.9 API, Container and Security Validation
+
+| Test | Observed result |
+| --- | --- |
+| Local Docker Compose startup | API and MCP services ran together |
+| AMD64 image build on ARM64 macOS | Completed |
+| Private ACR image push | v1 and v2 available |
+| Container Apps startup | Both services deployed; Uvicorn startup verified |
+| Internal MCP communication | HTTP 200 in cloud request logs |
+| Local missing / incorrect API token | HTTP 401 |
+| Secure cloud revision with valid token | HTTP 200 on protected documentation endpoint |
+| Public HTTPS health endpoint | HTTP 200 |
+| Public chat request without token | HTTP 401 |
+| Authenticated public chat request | Successful financial agent response |
+| Scale to zero configuration | Both apps configured with min 0, max 1 |
+| Revision isolation | Only the latest secure API revision active, receiving 100% of traffic |
+
+### 11.10 Cloud End-to-End Execution
+
+Test: 99% one-day parametric VaR for a EUR 1 million portfolio with 2% daily volatility.
+
+| Metric | Observed result |
+| --- | --- |
+| Expected mathematical result | EUR 46,526.96 |
+| Agent answer | Approximately EUR 46,527 |
+| Specialist sequence | Regulatory → Risk |
+| Specialist executions | 2 |
+| First internal cloud request duration | 32.46 seconds |
+| Authenticated public request server duration | 9.571 seconds |
+| Authenticated public request client duration | 10.00 seconds |
+
+The cloud logs confirmed a successful `calculate_var` MCP tool invocation with the requested portfolio value, volatility and confidence level. The public client response included specialist traces and historical Basel citations. Citation accuracy and the regulatory interpretation have not yet been independently validated.
+
+The two latency observations are individual requests, not a controlled benchmark. Cold starts, model latency and routing decisions can affect performance. Actual scale-to-zero behavior and cold-start latency remain to be measured.
+
 ## 12. Current Limitations and Future Improvements
 
 ### Current Limitations
@@ -703,25 +944,33 @@ The standalone approval demonstration and integrated reporting workflow implemen
 - Specialist agents execute sequentially, with additional model calls, latency and token costs.
 - Supervisor routing is LLM-driven; regulatory dependencies are not yet enforced through deterministic business rules.
 - Tool isolation is application-level rather than server-side access control.
-- The MCP server is local and does not have production-grade authentication or HTTPS.
-- Azure authentication currently uses API keys and a storage connection string.
+- The cloud MCP server uses internal HTTPS ingress but lacks dedicated application-level caller authentication; internal network isolation is not equivalent to full authorization.
+- Azure OpenAI and Search use API keys, and the Blob Storage demonstration uses a connection string. Managed Identity is currently used for registry image pulls.
 - Blob Storage ingestion is not automated.
 - Reviewer authentication, persistent audit logs and durable approval records are not implemented.
-- The application itself has not yet been containerized or deployed to Azure.
+- The cloud API uses a shared Bearer token without per-user permissions, automatic expiration, rotation or rate limiting.
+- The API is stateless across requests; the local HITL workflow is not exposed through the cloud chat endpoint.
+- The API returns complete responses rather than streaming model output.
+- The health endpoint checks application liveness, not full dependency readiness.
+- The prototype uses an in-memory and single-replica execution design; session behavior under scaling, cold starts and failure recovery requires further testing.
+- The public cloud test confirmed VaR and regulatory routing, but additional authenticated pricing, ES and negative-path scenarios remain to be tested.
+- Simple calculations may trigger unnecessary regulatory retrieval, increasing latency and cost.
+- Deployment commands use environment-specific configuration; public examples should use placeholders. The scripts and YAML are not a complete portable production IaC solution.
+- Persistent cloud logging is not enabled in the demonstrated environment. Request traces may contain financial inputs and should be handled appropriately.
+- Scale to zero reduces eligible idle compute costs but does not eliminate registry, search, storage or model usage charges.
 
 ### Future Improvements
 
-- FastAPI REST endpoints and asynchronous request handling.
-- Docker containerization and Azure Container Apps deployment.
 - Chainlit web interface for financial chat and approval workflows.
 - Standard Python package structure and centralized configuration.
 - Deterministic execution of dependent regulatory and calculation tasks.
-- Persistent conversation memory and checkpoints.
+- Persistent conversation memory and checkpoints, including session isolation for the cloud API.
+- True server-side streaming and authenticated report approval endpoints.
 - Parallel execution of independent specialist tasks.
 - Structured financial results and stronger business parameter validation.
 - Automated document ingestion from Azure Blob Storage.
 - Additional Basel and EBA documents, improved table extraction and reranking.
-- Microsoft Entra ID, Managed Identity and server-side authorization.
+- Microsoft Entra ID user authentication, Key Vault, managed identities for supported data-plane services, server-side authorization, rate limiting and secret rotation.
 - Reviewer authentication and durable audit logs.
 - Automated citation validation, unit tests and integration tests.
 - Retrieval accuracy, routing accuracy, latency and token cost benchmarking.
