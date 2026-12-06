@@ -1,0 +1,32 @@
+FROM python:3.14-slim
+
+# Configure Python runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install production dependencies
+COPY requirements.txt constraints.txt ./
+
+RUN pip install --no-cache-dir \
+    -r requirements.txt \
+    -c constraints.txt
+
+# Copy backend modules
+COPY 02_agent_development/ ./02_agent_development/
+COPY 03_rag/ ./03_rag/
+COPY 04_mcp_multi_agent/ ./04_mcp_multi_agent/
+COPY 05_api_deployment/ ./05_api_deployment/
+COPY 06_application/ ./06_application/
+COPY 07_evaluation/ ./07_evaluation/
+
+# Configure persistent report storage
+RUN mkdir -p /app/data /app/reports
+
+ENV REPORT_DB_PATH=/app/data/reports.sqlite3
+
+EXPOSE 8000 8004
+
+# Start the final API
+CMD ["python", "-m", "uvicorn", "final_api:app", "--app-dir", "07_evaluation", "--host", "0.0.0.0", "--port", "8004"]

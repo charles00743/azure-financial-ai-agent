@@ -2,7 +2,7 @@
 
 An end-to-end financial AI engineering project combining quantitative finance, financial risk management, large language models, retrieval-augmented generation (RAG), Model Context Protocol (MCP), and multi-agent orchestration on Microsoft Azure.
 
-The project progressively evolves from native OpenAI API calls to a cloud-connected financial AI system with specialist agents, independent tool services, regulatory document retrieval, and human-controlled report generation. The backend is now containerized and deployed to Azure Container Apps, with an authenticated public HTTPS API and an internal MCP service. A Chainlit web interface is planned.
+The project progressively evolves from native OpenAI API calls to a cloud-connected financial AI system with specialist agents, independent tool services, regulatory document retrieval, and human-controlled report generation. The backend is now containerized and deployed to Azure Container Apps, with an authenticated public HTTPS API and an internal MCP service. The final prototype adds an authenticated Chainlit interface, streaming, deterministic calculation commands, professional PDF reports, and SQLite-backed approval records. The v4 application has been deployed to Azure Container Apps; local Docker persistence has been tested.
 
 ## 1. Project Objectives
 
@@ -38,11 +38,12 @@ The project progressively evolves from native OpenAI API calls to a cloud-connec
 | Cloud deployment | Azure CLI, Bash, YAML, revisions, internal and external ingress, scale to zero |
 | Security | Managed Identity, RBAC (AcrPull), Azure Container Apps Secrets, HTTPS, Bearer token middleware |
 
-### Planned Technologies
+### Additional application and evaluation technologies
 
-- Chainlit web interface
-- Persistent checkpoint storage
-- Automated testing, RAG evaluation, observability and CI/CD
+- Chainlit, HTTPX and NDJSON streaming
+- ReportLab and SQLite (report records and approval status)
+- Pytest, retrieval metrics, LLM-as-a-judge and callback-based token accounting
+- Future work: durable cloud storage, full checkpoint persistence, observability and CI/CD
 
 ## 3. Learning Roadmap
 
@@ -53,8 +54,8 @@ The project progressively evolves from native OpenAI API calls to a cloud-connec
 | 3 | RAG, Azure AI Search and Azure Blob Storage | Completed |
 | 4 | MCP, Multi-Agent Systems and Human-in-the-loop | Completed |
 | 5 | FastAPI, Docker and Azure Deployment | Completed |
-| 6 | Financial AI Agent Integration and Chainlit UI | Planned |
-| 7 | Evaluation, Testing and Documentation | Planned |
+| 6 | Financial AI Agent Integration and Chainlit UI | Implemented |
+| 7 | Evaluation, Testing and Documentation | Implemented; benchmarks require measured results |
 
 Completion refers to the learning modules and prototype implementation, not production readiness.
 
@@ -178,6 +179,24 @@ Completion refers to the learning modules and prototype implementation, not prod
 - YAML-based revision deployment with explicit command and argument arrays.
 - External HTTPS ingress for the API only; MCP remains internal.
 - HTTP-based scaling configuration of zero to one replica per application.
+
+### 4.14 Full-stack application (Day 6)
+
+- Chainlit frontend with password authentication and server-side API credentials.
+- Bounded session conversation history, reset, NDJSON streaming and specialist execution visualization.
+- Report drafting, human approval and Markdown/PDF export.
+- Separate Python 3.13 frontend and Python 3.14 backend environments with pinned dependency constraints.
+- Three-service Docker Compose architecture and Azure Container Apps deployment.
+
+### 4.15 Evaluation and optimization (Day 7)
+
+- Golden datasets and deterministic numeric evaluation with absolute tolerances.
+- Pytest unit and API integration tests; report and database regression tests.
+- Page-level Precision@K, Recall@K, MRR and NDCG for keyword, vector and hybrid search.
+- Structured LLM judge for faithfulness, relevance, correctness and unsupported claims.
+- Experimental fast routing and latency/cost benchmarks; callback-based model usage accounting.
+- Explicit `/calc` and `/report` commands for validated, deterministic calculations and structured reporting.
+- SQLite report repository with atomic approval transitions, authenticated downloads and local Docker volume persistence.
 
 ## 5. Financial and Regulatory Tools
 
@@ -327,7 +346,7 @@ graph TD
 
 The reporting workflow wraps the supervisor workflow. Approval controls the local report-saving operation, not the preceding model or retrieval requests.
 
-### 6.6 Cloud Deployment Architecture
+### 6.6 Cloud Deployment Architecture (Day 5 legacy API)
 
 ```mermaid
 graph TD
@@ -405,9 +424,82 @@ azure-financial-ai-agent/
 │   ├── secure_api.py
 │   ├── secure_api_deployment.yaml
 │   └── cloud_api_client.py
+├── 06_application/
+│   ├── chainlit_demo.py
+│   ├── azure_api_client.py
+│   ├── app.py
+│   ├── conversation_memory.py
+│   ├── memory_app.py
+│   ├── streaming_demo.py
+│   ├── streaming_app_demo.py
+│   ├── streaming_agent.py
+│   ├── streaming_api.py
+│   ├── streaming_client.py
+│   ├── streaming_app.py
+│   ├── step_demo.py
+│   ├── workflow_visualizer.py
+│   ├── visualization_app.py
+│   ├── approval_demo.py
+│   ├── report_workflow.py
+│   ├── report_api.py
+│   ├── report_client.py
+│   ├── hitl_app.py
+│   ├── report_exporter.py
+│   ├── download_api.py
+│   ├── download_client.py
+│   ├── download_app.py
+│   ├── authenticated_app.py
+│   ├── deploy_backend.sh
+│   ├── deploy_frontend.sh
+│   ├── final_client.py
+│   ├── final_app.py
+│   ├── requirements.txt
+│   └── constraints.txt
+├── 07_evaluation/
+│   ├── datasets/
+│   │   ├── golden_dataset.json
+│   │   ├── baseline_results.json
+│   │   ├── rag_dataset.json
+│   │   └── hallucination_dataset.json
+│   ├── tests/
+│   │   ├── conftest.py
+│   │   ├── test_financial_tools.py
+│   │   ├── test_financial_api.py
+│   │   ├── test_guardrails.py
+│   │   ├── test_professional_report.py
+│   │   └── test_report_repository.py
+│   ├── evaluate_baseline.py
+│   ├── rag_metrics.py
+│   ├── evaluate_rag.py
+│   ├── llm_judge.py
+│   ├── evaluate_hallucination.py
+│   ├── evaluate_rag_answers.py
+│   ├── fast_router.py
+│   ├── optimized_agent.py
+│   ├── benchmark_latency.py
+│   ├── token_tracker.py
+│   ├── token_demo.py
+│   ├── benchmark_cost.py
+│   ├── financial_guardrails.py
+│   ├── guarded_agent.py
+│   ├── professional_report.py
+│   ├── report_demo.py
+│   ├── report_repository.py
+│   ├── final_api.py
+│   └── results/                    # Generated, not committed
+├── data/                           # Local SQLite database, not committed
 ├── reports/                        # Generated locally (not committed)
 ├── Dockerfile
 ├── compose.yaml
+├── Dockerfile.backend
+├── Dockerfile.frontend
+├── Dockerfile.frontend.azure
+├── compose.full.yaml
+├── Dockerfile.backend.v4
+├── Dockerfile.frontend.v4
+├── compose.v4.yaml
+├── requirements-dev.txt
+├── pytest.ini
 ├── .dockerignore
 ├── constraints.txt
 ├── .env.example
@@ -425,7 +517,7 @@ The repository is organized into standalone learning modules. The original PDF, 
 ```bash
 git clone https://github.com/charles00743/azure-financial-ai-agent.git
 cd azure-financial-ai-agent
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt -c constraints.txt
 pip check
@@ -455,7 +547,7 @@ This historical publication is used for educational purposes and is not included
 - Azure AI Search service and an index configured for 1,536-dimensional vectors.
 - Azure Storage Account and private Blob container for the storage demonstration.
 - Private Azure Container Registry (Basic SKU in the demonstrated environment).
-- Azure Container Apps environment and two container applications.
+- Azure Container Apps environment with internal MCP and v4 API services and an authenticated external Chainlit frontend. The legacy API may be retained separately.
 - User-assigned Managed Identity with AcrPull scoped to the registry (for the registry RBAC permission mode used in this project).
 
 Azure services may incur infrastructure and usage costs. Blob Storage is not required for querying an already populated search index.
@@ -485,6 +577,15 @@ AZURE_STORAGE_CONTAINER=regulatory-documents
 MCP_SERVER_URL=http://127.0.0.1:8000/mcp
 FINANCIAL_API_URL=https://your-container-app.azurecontainerapps.io
 FINANCIAL_API_TOKEN=your_generated_api_token
+FINANCIAL_STREAM_API_URL=http://127.0.0.1:8004
+
+# Chainlit authentication
+CHAINLIT_USERNAME=admin
+CHAINLIT_PASSWORD=your_generated_password
+CHAINLIT_AUTH_SECRET=your_generated_signing_secret
+
+# Optional report database path
+# REPORT_DB_PATH=data/reports.sqlite3
 ```
 
 The project endpoint is included for configuration reference and is not required by the current direct OpenAI SDK calls. The earlier MCP examples use `http://127.0.0.1:8000/mcp`. The deployment API reads `MCP_SERVER_URL` from its environment; Docker Compose and Azure override it for their respective networks. Generate the shared API token locally with `python -c "import secrets; print(secrets.token_urlsafe(32))"` and keep it private.
@@ -492,6 +593,8 @@ The project endpoint is included for configuration reference and is not required
 Never commit real API keys, storage connection strings, sensitive reports or other credentials to GitHub.
 
 ## 10. Usage
+
+Sections 10.1–10.16 preserve earlier learning examples; use 10.17–10.21 for the final application.
 
 Run commands from the project root with the virtual environment activated.
 
@@ -802,6 +905,156 @@ curl -i "$API_URL/chat" -H 'Content-Type: application/json' \
 
 Set `API_URL` in the shell to your own HTTPS endpoint first. Expected responses are HTTP 200 for health and HTTP 401 for unauthenticated chat. If authentication fails open, immediately restore internal ingress.
 
+### 10.17 Final v4 application: Docker quick start
+
+Prerequisites: populated Azure AI Search index, working Azure model deployments, Docker with Compose, and a configured `.env`. Use separate strong randomly generated values for `FINANCIAL_API_TOKEN`, `CHAINLIT_PASSWORD` and `CHAINLIT_AUTH_SECRET`.
+
+```bash
+docker compose -f compose.v4.yaml config --quiet
+docker compose -f compose.v4.yaml build
+docker compose -f compose.v4.yaml up -d
+docker compose -f compose.v4.yaml ps -a
+```
+
+Open http://127.0.0.1:8003 and authenticate using your configured credentials. Only the frontend port is published to the local host. The API and MCP services communicate over the Compose network.
+
+```mermaid
+flowchart TD
+  U[Browser] --> F[Authenticated Chainlit]
+  F --> A[FastAPI v4]
+  A --> G[Structured extraction and Python calculations]
+  A --> S[LangGraph Supervisor]
+  S --> M[Financial MCP]
+  M --> R[Azure AI Search]
+  M --> E[Azure OpenAI embeddings]
+  S --> L[Azure OpenAI chat]
+  G --> L
+  G --> D[(SQLite report repository)]
+  D --> P[Approved PDF or Markdown]
+```
+
+| Chat command | Behavior |
+| --- | --- |
+| Ordinary question | Original streaming Supervisor, MCP and RAG |
+| `/calc <question>` | Validated deterministic calculation |
+| `/report <question>` | Structured portfolio report and approval prompt |
+| `/pending` | List pending reports |
+| `/review <report ID>` | Resume report review |
+| `/download <report ID>` | Download approved report |
+| `/reset` | Clear current chat history |
+
+Example commands (enter in the web chat, not a shell):
+
+```text
+/calc Calculate 99% one-day Expected Shortfall for a EUR 1 million portfolio with 2% daily volatility.
+/report Calculate 99% one-day VaR and ES for a EUR 1 million portfolio with 2% daily volatility.
+```
+
+The theoretical outputs are EUR 53,304.28 for ES and EUR 46,526.96 for VaR under the zero-mean Gaussian model. Approve a report, retain its UUID, and recreate the containers to verify local persistence:
+
+```bash
+docker compose -f compose.v4.yaml down
+docker compose -f compose.v4.yaml up -d
+```
+
+Use `/download <report ID>` in the web chat. Do not use `down -v` unless you intend to delete the database volume. Legacy Day 6 report IDs are not migrated to the v4 repository.
+
+### 10.18 Run v4 without Docker
+
+Set up a separate frontend environment (Python 3.13):
+
+```bash
+python3.13 -m venv .venv-ui-clean
+source .venv-ui-clean/bin/activate
+python -m pip install -r 06_application/requirements.txt -c 06_application/constraints.txt
+python -m pip check
+deactivate
+```
+
+Run the following in three separate terminals, from the repository root.
+
+Terminal 1 (backend environment):
+
+```bash
+source .venv/bin/activate
+python 05_api_deployment/mcp_server.py
+```
+
+Terminal 2 (backend environment):
+
+```bash
+source .venv/bin/activate
+export MCP_SERVER_URL=http://127.0.0.1:8000/mcp
+python -m uvicorn final_api:app --app-dir 07_evaluation --host 127.0.0.1 --port 8004
+```
+
+Terminal 3 (frontend environment):
+
+```bash
+source .venv-ui-clean/bin/activate
+export FINANCIAL_STREAM_API_URL=http://127.0.0.1:8004
+chainlit run 06_application/final_app.py --host 127.0.0.1 --port 8003
+```
+
+Do not start a Compose stack using the same published frontend port simultaneously.
+
+### 10.19 v4 API and approval workflow
+
+The new endpoints require a Bearer token. The frontend stores the service token server-side.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/v4/calculate` | Extract parameters, validate and calculate |
+| POST | `/v4/reports` | Create pending report |
+| GET | `/v4/reports/pending` | List pending reports |
+| GET | `/v4/reports/{report_id}` | Retrieve report and status |
+| POST | `/v4/reports/{report_id}/decision` | Approve or reject with strict boolean |
+| GET | `/v4/reports/{report_id}/download?format=pdf` | Download approved report; also supports `md` |
+
+The repository uses parameterized SQL and a conditional update from pending to approved/rejected. Unauthorized requests return 401; unapproved downloads return 403; unknown report IDs return 404; duplicate decisions return 409. This is report-level persistence, not full LangGraph checkpoint persistence.
+
+### 10.20 Evaluation and regression tests
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python -m pytest
+mkdir -p 07_evaluation/results
+python -m pytest --junitxml=07_evaluation/results/pytest_results.xml
+python 07_evaluation/evaluate_baseline.py
+python 07_evaluation/rag_metrics.py
+python 07_evaluation/evaluate_rag.py
+python 07_evaluation/llm_judge.py
+python 07_evaluation/evaluate_hallucination.py
+python 07_evaluation/evaluate_rag_answers.py
+python 07_evaluation/token_demo.py
+python 07_evaluation/report_demo.py
+```
+
+The retrieval and judge scripts make live Azure calls. The following benchmarks additionally require the local MCP server running in another terminal:
+
+```bash
+export MCP_SERVER_URL=http://127.0.0.1:8000/mcp
+python 07_evaluation/optimized_agent.py
+python 07_evaluation/benchmark_latency.py
+python 07_evaluation/benchmark_cost.py
+```
+
+Keep evaluation outputs private; they may contain prompts, retrieved documents or financial parameters. Benchmark results must be measured, not inferred from illustrative examples.
+
+### 10.21 Final Azure deployment
+
+Build Linux AMD64 images and push to your private registry:
+
+```bash
+docker buildx build --platform linux/amd64 --load -f Dockerfile.backend.v4 -t financial-ai-agent:azure-v4 .
+docker buildx build --platform linux/amd64 --load -f Dockerfile.frontend.v4 -t financial-ai-ui:azure-v2 .
+```
+
+Use your own ACR name and existing Azure environment. Configure the backend with the internal MCP HTTPS endpoint and Azure OpenAI credentials, and the frontend with the internal API HTTPS endpoint, shared API token, password and signing secret. Inject credentials through Container Apps Secrets, not image layers. The backend image serves port 8004 and the frontend image port 8003. Only the authenticated frontend needs external HTTPS ingress. Check existing command/args overrides before updating images; inspect revision status and logs after each update. Validate calculations, report approval/download and RAG with local Docker stopped.
+
+The demonstrated deployment updated the existing backend and frontend Container Apps to backend v4 and frontend v2 images. The MCP server was reused. The cloud SQLite storage is temporary; the local Docker volume is not transferred to Azure. Keep needed reports before changing replicas or revisions. Scale idle services down when appropriate, remembering that cold starts and state loss may result and other Azure charges can continue.
+
 ## 11. Experimental Results
 
 ### 11.1 Quantitative Financial Calculations
@@ -932,49 +1185,38 @@ The cloud logs confirmed a successful `calculate_var` MCP tool invocation with t
 
 The two latency observations are individual requests, not a controlled benchmark. Cold starts, model latency and routing decisions can affect performance. Actual scale-to-zero behavior and cold-start latency remain to be measured.
 
+### 11.11 Day 6–7 validation
+
+- A six-case numerical baseline from historical chat outputs passed five cases at the chosen tolerances (83.33%). A 99% ES response of EUR 52,000 failed against the theoretical EUR 53,304.28. These are historical observations, not a controlled rerun or a general accuracy claim.
+- The structured `/calc` workflow and professional report template were developed to address numerical rewriting and internal-context leakage.
+- Local Docker v4: MCP and API health checks passed, the frontend started, and an approved report was recovered and downloaded after container recreation using a named SQLite volume.
+- AMD64 backend and frontend images were built; dependency checks passed and `/app/.env` was absent from both. This is not a complete secret scan.
+- Final Azure update was reported successful during the learning session. Full per-case cloud logs, exact pytest pass count, RAG metrics and latency/token reductions are not recorded here; no unverified performance gains are claimed.
+
 ## 12. Current Limitations and Future Improvements
 
-### Current Limitations
-
-- Regulatory knowledge is based on a historical Basel publication, not a continuously updated compliance source.
-- Document chunking may not fully preserve complex tables and mathematical formulas.
-- Retrieval relevance, citation accuracy and generated financial explanations require systematic evaluation.
-- Single-agent conversation memory and approval checkpoints are stored in memory.
-- Supervisor state is reset for each user request.
-- Specialist agents execute sequentially, with additional model calls, latency and token costs.
-- Supervisor routing is LLM-driven; regulatory dependencies are not yet enforced through deterministic business rules.
-- Tool isolation is application-level rather than server-side access control.
-- The cloud MCP server uses internal HTTPS ingress but lacks dedicated application-level caller authentication; internal network isolation is not equivalent to full authorization.
-- Azure OpenAI and Search use API keys, and the Blob Storage demonstration uses a connection string. Managed Identity is currently used for registry image pulls.
-- Blob Storage ingestion is not automated.
-- Reviewer authentication, persistent audit logs and durable approval records are not implemented.
-- The cloud API uses a shared Bearer token without per-user permissions, automatic expiration, rotation or rate limiting.
-- The API is stateless across requests; the local HITL workflow is not exposed through the cloud chat endpoint.
-- The API returns complete responses rather than streaming model output.
-- The health endpoint checks application liveness, not full dependency readiness.
-- The prototype uses an in-memory and single-replica execution design; session behavior under scaling, cold starts and failure recovery requires further testing.
-- The public cloud test confirmed VaR and regulatory routing, but additional authenticated pricing, ES and negative-path scenarios remain to be tested.
-- Simple calculations may trigger unnecessary regulatory retrieval, increasing latency and cost.
-- Deployment commands use environment-specific configuration; public examples should use placeholders. The scripts and YAML are not a complete portable production IaC solution.
-- Persistent cloud logging is not enabled in the demonstrated environment. Request traces may contain financial inputs and should be handled appropriately.
-- Scale to zero reduces eligible idle compute costs but does not eliminate registry, search, storage or model usage charges.
+- This is a single-user educational prototype, not a production banking or compliance system.
+- Regulatory retrieval uses a historical 2019 Basel publication. Page-level labels are incomplete; citations require independent verification.
+- Ordinary chat retains the original Supervisor workflow and may produce incorrect calculations or unnecessary tool calls. Fast routing and token tracking are experimental, not enabled by default in the web application.
+- `/calc` and `/report` use a structured LLM extractor followed by validated Python calculations. Extraction may still be incorrect; commands require complete parameters and support only the implemented models and horizons. No automatic fallback to the general Agent is provided for unsupported commands.
+- Report storage and approval status are persistent in local SQLite with a Docker named volume. The cloud SQLite file is on ephemeral container storage; replica replacement can erase it. No cloud durability or multi-replica guarantee is claimed.
+- Conversation memory and legacy LangGraph checkpoints remain in memory. The v4 repository does not persist complete graph state or chat sessions.
+- The v4 API uses a shared Bearer token and the frontend uses a single password account. There is no per-user report ownership, enterprise identity, login rate limiting or durable audit log. Internal ingress is not a substitute for application authorization.
+- API keys and storage connection strings are still used for some Azure data-plane services. Managed Identity is used for registry pulls.
+- Prompt instructions alone cannot guarantee resistance to injection. Deterministic validation and approval checks are limited to the supported workflows.
+- The professional report template supports English portfolio risk reports; it does not render arbitrary LaTeX or general regulatory narratives. Regenerated reports may have a different generation timestamp.
+- Benchmarks have small datasets; model judge scores are not independent expert validation. Token estimates exclude unobserved retries, embeddings and infrastructure costs.
+- The health endpoint checks liveness rather than full dependency readiness. No load-test or production SLA is claimed.
+- Deployment scripts are environment-specific examples rather than portable IaC. Replace resource names and endpoints for your own subscription. Do not publish live credentials or sensitive reports.
 
 ### Future Improvements
 
-- Chainlit web interface for financial chat and approval workflows.
-- Standard Python package structure and centralized configuration.
-- Deterministic execution of dependent regulatory and calculation tasks.
-- Persistent conversation memory and checkpoints, including session isolation for the cloud API.
-- True server-side streaming and authenticated report approval endpoints.
-- Parallel execution of independent specialist tasks.
-- Structured financial results and stronger business parameter validation.
-- Automated document ingestion from Azure Blob Storage.
-- Additional Basel and EBA documents, improved table extraction and reranking.
-- Microsoft Entra ID user authentication, Key Vault, managed identities for supported data-plane services, server-side authorization, rate limiting and secret rotation.
-- Reviewer authentication and durable audit logs.
-- Automated citation validation, unit tests and integration tests.
-- Retrieval accuracy, routing accuracy, latency and token cost benchmarking.
-- Logging, observability and CI/CD integration.
+- Durable cloud database (for example PostgreSQL), persistent LangGraph checkpoints and per-user authorization.
+- Blob-backed report storage, stable report versioning, audit trails and retention policies.
+- Microsoft Entra ID, Key Vault, managed data-plane identities, rate limiting and secret rotation.
+- Automatic ingestion from Blob Storage, larger labeled RAG datasets and citation validation.
+- Integration of measured routing and token optimizations into production-oriented workflows, structured conversation state and extraction regression tests.
+- CI/CD, observability, load testing and systematic security testing.
 
 ## 13. Disclaimer
 

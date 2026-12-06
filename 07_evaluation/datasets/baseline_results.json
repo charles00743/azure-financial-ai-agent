@@ -1,0 +1,26 @@
+[
+    {
+        "id": "risk_001",
+        "actual_answer": 46527
+    },
+    {
+        "id": "risk_002",
+        "actual_answer": 52000
+    },
+    {
+        "id": "risk_003",
+        "actual_answer": 79956.43
+    },
+    {
+        "id": "risk_004",
+        "actual_answer": 46756.06
+    },
+    {
+        "id": "pricing_001",
+        "actual_answer": 10.45
+    },
+    {
+        "id": "regulatory_001",
+        "actual_answer": 97.5
+    }
+]

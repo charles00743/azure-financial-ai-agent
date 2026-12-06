@@ -1,0 +1,25 @@
+FROM python:3.13-slim
+
+# 1. Configure the Python runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# 2. Configure the working directory
+WORKDIR /app
+
+# 3. Install frontend dependencies
+COPY 06_application/requirements.txt ./requirements.txt
+COPY 06_application/constraints.txt ./constraints.txt
+
+RUN pip install --no-cache-dir \
+    -r requirements.txt \
+    -c constraints.txt
+
+# 4. Copy application source code
+COPY 06_application/ ./06_application/
+
+# 5. Document the frontend port
+EXPOSE 8003
+
+# 6. Start the Chainlit application
+CMD ["chainlit", "run", "06_application/download_app.py", "--host", "0.0.0.0", "--port", "8003"]

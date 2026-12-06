@@ -1,0 +1,56 @@
+[
+    {
+        "id": "risk_001",
+        "category": "risk_calculation",
+        "question": "Calculate 99% one-day VaR for a EUR 1 million portfolio with 2% daily volatility.",
+        "expected_tool": "calculate_var",
+        "expected_answer": 46526.96,
+        "tolerance": 1.0,
+        "unit": "EUR"
+    },
+    {
+        "id": "risk_002",
+        "category": "risk_calculation",
+        "question": "Calculate 99% one-day Expected Shortfall for a EUR 1 million portfolio with 2% daily volatility.",
+        "expected_tool": "calculate_es",
+        "expected_answer": 53304.28,
+        "tolerance": 1.0,
+        "unit": "EUR"
+    },
+    {
+        "id": "risk_003",
+        "category": "risk_calculation",
+        "question": "Calculate 99% one-day Expected Shortfall for a EUR 1 million portfolio with 3% daily volatility.",
+        "expected_tool": "calculate_es",
+        "expected_answer": 79956.43,
+        "tolerance": 1.0,
+        "unit": "EUR"
+    },
+    {
+        "id": "risk_004",
+        "category": "risk_calculation",
+        "question": "Calculate 97.5% one-day Expected Shortfall for a EUR 1 million portfolio with 2% daily volatility.",
+        "expected_tool": "calculate_es",
+        "expected_answer": 46756.06,
+        "tolerance": 1.0,
+        "unit": "EUR"
+    },
+    {
+        "id": "pricing_001",
+        "category": "option_pricing",
+        "question": "Calculate a European call price using Black-Scholes with S=100, K=100, T=1, r=0.05 and sigma=0.2.",
+        "expected_tool": "calculate_option_price",
+        "expected_answer": 10.4506,
+        "tolerance": 0.01,
+        "unit": "price"
+    },
+    {
+        "id": "regulatory_001",
+        "category": "regulatory_search",
+        "question": "What is the Expected Shortfall confidence level under the Basel internal models approach?",
+        "expected_tool": "search_regulation",
+        "expected_answer": 97.5,
+        "tolerance": 0.01,
+        "unit": "percent"
+    }
+]

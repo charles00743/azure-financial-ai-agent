@@ -1,0 +1,23 @@
+FROM python:3.13-slim
+
+# Configure Python runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install frontend dependencies
+COPY 06_application/requirements.txt ./requirements.txt
+COPY 06_application/constraints.txt ./constraints.txt
+
+RUN pip install --no-cache-dir \
+    -r requirements.txt \
+    -c constraints.txt
+
+# Copy frontend modules
+COPY 06_application/ ./06_application/
+
+EXPOSE 8003
+
+# Start the final authenticated application
+CMD ["chainlit", "run", "06_application/final_app.py", "--host", "0.0.0.0", "--port", "8003"]

@@ -1,7 +1,35 @@
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments
 .venv/
+.venv-ui/
+.venv-ui-clean/
+
+# Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Local development
 .DS_Store
 .vscode/
+.chainlit/
+.files/
+
+# Generated reports and databases
+reports/
+/data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Evaluation outputs
+07_evaluation/results/
+
+# Local regulatory documents
 03_rag/data/*.pdf

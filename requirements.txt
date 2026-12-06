@@ -17,3 +17,4 @@ mcp[cli]==2.3.0
 fastapi
 uvicorn[standard]
 pydantic
+reportlab

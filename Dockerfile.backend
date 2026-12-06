@@ -1,0 +1,32 @@
+
+FROM python:3.14-slim
+
+# 1. Configure the Python runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# 2. Configure the working directory
+WORKDIR /app
+
+# 3. Install backend dependencies
+COPY requirements.txt constraints.txt ./
+
+RUN pip install --no-cache-dir \
+    -r requirements.txt \
+    -c constraints.txt
+
+# 4. Copy application source code
+COPY 02_agent_development/ ./02_agent_development/
+COPY 03_rag/ ./03_rag/
+COPY 04_mcp_multi_agent/ ./04_mcp_multi_agent/
+COPY 05_api_deployment/ ./05_api_deployment/
+COPY 06_application/ ./06_application/
+
+# 5. Create the report storage directory
+RUN mkdir -p /app/reports
+
+# 6. Document application ports
+EXPOSE 8000 8004
+
+# 7. Start the financial API by default
+CMD ["python", "-m", "uvicorn", "download_api:app", "--app-dir", "06_application", "--host", "0.0.0.0", "--port", "8004"]

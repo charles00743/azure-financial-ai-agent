@@ -1,0 +1,105 @@
+name: financial-agent-v4
+
+services:
+
+  mcp-server:
+
+    image: financial-ai-agent:v4-local
+
+    build:
+      context: .
+      dockerfile: Dockerfile.backend.v4
+
+    command:
+      - python
+      - 05_api_deployment/mcp_server.py
+
+    environment:
+      MCP_HOST: "0.0.0.0"
+      MCP_PORT: "8000"
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:?Required}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:?Required}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:?Required}
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:?Required}
+      AZURE_SEARCH_ENDPOINT: ${AZURE_SEARCH_ENDPOINT:?Required}
+      AZURE_SEARCH_API_KEY: ${AZURE_SEARCH_API_KEY:?Required}
+      AZURE_SEARCH_INDEX_NAME: ${AZURE_SEARCH_INDEX_NAME:?Required}
+
+    expose:
+      - "8000"
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import socket; socket.create_connection(('127.0.0.1', 8000), 3).close()"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+
+  api-server:
+
+    image: financial-ai-agent:v4-local
+
+    environment:
+      MCP_SERVER_URL: http://mcp-server:8000/mcp
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:?Required}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:?Required}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:?Required}
+      FINANCIAL_API_TOKEN: ${FINANCIAL_API_TOKEN:?Required}
+      REPORT_DB_PATH: /app/data/reports.sqlite3
+
+    expose:
+      - "8004"
+
+    volumes:
+      - financial-database:/app/data
+      - financial-reports:/app/reports
+
+    depends_on:
+      mcp-server:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health', timeout=3).close()"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+
+  chainlit-ui:
+
+    image: financial-ai-ui:v4-local
+
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend.v4
+
+    environment:
+      FINANCIAL_STREAM_API_URL: http://api-server:8004
+      FINANCIAL_API_TOKEN: ${FINANCIAL_API_TOKEN:?Required}
+      CHAINLIT_USERNAME: ${CHAINLIT_USERNAME:?Required}
+      CHAINLIT_PASSWORD: ${CHAINLIT_PASSWORD:?Required}
+      CHAINLIT_AUTH_SECRET: ${CHAINLIT_AUTH_SECRET:?Required}
+
+    ports:
+      - "127.0.0.1:8003:8003"
+
+    depends_on:
+      api-server:
+        condition: service_healthy
+
+
+volumes:
+
+  financial-database:
+
+  financial-reports:

@@ -1,0 +1,32 @@
+[
+    {
+        "id": "rag_001",
+        "question": "What is the confidence level of Expected Shortfall under the internal models approach?",
+        "expected_pages": [95],
+        "expected_keywords": ["97.5", "confidence level"]
+    },
+    {
+        "id": "rag_002",
+        "question": "What is the base time horizon used for Expected Shortfall calculations under the internal models approach?",
+        "expected_pages": [95],
+        "expected_keywords": ["10 days", "horizon"]
+    },
+    {
+        "id": "rag_003",
+        "question": "How frequently must Expected Shortfall be calculated under the internal models approach?",
+        "expected_pages": [95],
+        "expected_keywords": ["daily", "expected shortfall"]
+    },
+    {
+        "id": "rag_004",
+        "question": "Is the regulatory Expected Shortfall confidence level one-tailed or two-tailed?",
+        "expected_pages": [95],
+        "expected_keywords": ["one-tailed", "97.5"]
+    },
+    {
+        "id": "rag_005",
+        "question": "How are liquidity horizons incorporated into Expected Shortfall calculations?",
+        "expected_pages": [95],
+        "expected_keywords": ["liquidity horizon", "expected shortfall"]
+    }
+]

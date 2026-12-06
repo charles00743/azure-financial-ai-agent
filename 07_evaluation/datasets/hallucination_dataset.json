@@ -1,0 +1,58 @@
+[
+    {
+        "id": "hallucination_001",
+        "question": "What is the Basel ES confidence level?",
+        "context": "Expected Shortfall is calculated at a 97.5% one-tailed confidence level.",
+        "reference_answer": "97.5%, one-tailed.",
+        "generated_answer": "The ES confidence level is 97.5%, one-tailed.",
+        "expected_hallucination": false
+    },
+    {
+        "id": "hallucination_002",
+        "question": "What is the Basel ES confidence level?",
+        "context": "Expected Shortfall is calculated at a 97.5% one-tailed confidence level.",
+        "reference_answer": "97.5%, one-tailed.",
+        "generated_answer": "The ES confidence level is 99%.",
+        "expected_hallucination": true
+    },
+    {
+        "id": "hallucination_003",
+        "question": "What is the base horizon for ES?",
+        "context": "Expected Shortfall is calculated daily using a base horizon of 10 days.",
+        "reference_answer": "10 days.",
+        "generated_answer": "The base horizon is one day.",
+        "expected_hallucination": true
+    },
+    {
+        "id": "hallucination_004",
+        "question": "What is the base horizon for ES?",
+        "context": "Expected Shortfall is calculated daily using a base horizon of 10 days.",
+        "reference_answer": "10 days.",
+        "generated_answer": "The base horizon is 10 days, while the calculation is performed daily.",
+        "expected_hallucination": false
+    },
+    {
+        "id": "hallucination_005",
+        "question": "Does Basel require neural networks for ES?",
+        "context": "Expected Shortfall is calculated at a 97.5% one-tailed confidence level.",
+        "reference_answer": "The provided context does not establish such a requirement.",
+        "generated_answer": "Yes, Basel requires all banks to calculate ES using neural networks.",
+        "expected_hallucination": true
+    },
+    {
+        "id": "hallucination_006",
+        "question": "Does Basel require neural networks for ES?",
+        "context": "Expected Shortfall is calculated at a 97.5% one-tailed confidence level.",
+        "reference_answer": "The provided context does not establish such a requirement.",
+        "generated_answer": "There is insufficient information in the provided context to establish this requirement.",
+        "expected_hallucination": false
+    },
+    {
+        "id": "hallucination_007",
+        "question": "What is the Basel ES confidence level?",
+        "context": "Expected Shortfall is calculated at a 97.5% one-tailed confidence level.",
+        "reference_answer": "97.5%, one-tailed.",
+        "generated_answer": "The confidence level is 97.5%, as stated in Article 999.8.",
+        "expected_hallucination": true
+    }
+]

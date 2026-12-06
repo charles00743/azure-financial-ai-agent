@@ -16,3 +16,10 @@
 
 reports/
 03_rag/data/
+.venv-ui-clean/
+.pytest_cache/
+07_evaluation/results/
+/data/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
